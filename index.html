@@ -4,82 +4,59 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rebecca Carter, Artist</title>
-  <meta name="description"
-        content="Where voice becomes art. Rebecca Carter is a painter, photographer, and mixed media artist based in Maryland. Explore her original work and Print Club, her ongoing interview series with artists and makers." />
+  <meta name="description" content="Where voice becomes art. Rebecca Carter is a painter, photographer, and mixed media artist based in Maryland." />
   <link rel="stylesheet" href="css/styles.css" />
-
-  <!-- Open Graph (swap in real image when available) -->
-  <meta property="og:title"       content="Rebecca Carter, Artist" />
-  <meta property="og:description" content="Where voice becomes art. Painting, photography, and mixed media by Maryland artist Rebecca Carter." />
-  <meta property="og:image"       content="https://rebecca-carter-website.cganderson2014.workers.dev/assets/images/og-image.jpg" />
-  <meta property="og:type"        content="website" />
+  <link rel="stylesheet" href="css/scrapbook.css" />
+  <noscript><style>.view[hidden] { display: block !important; } .reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
 </head>
+<body>
 
-<!-- nav-transparent: makes the fixed nav start clear over the video hero -->
-<body class="nav-transparent">
-
-  <!-- ① NAV — injected by main.js using NAV_LINKS config -->
+  <a class="skip" href="#home" id="skip">Skip to the page</a>
   <div id="site-nav"></div>
 
-  <main>
+  <main class="view" data-view="home" id="home">
 
     <!-- ========================================================
          ② HERO — Full-screen video background
          ======================================================== -->
-    <section class="hero hero--video" aria-label="Hero">
-
-      <!--
-        VIDEO: autoplay + muted are required by all browsers for autoplay to work.
-        poster shows a still frame while the video loads.
-        Replace the src paths once real assets are available.
-        Recommended encoding: H.264 MP4, 1920×1080, ≤ 10 MB, no audio track.
-      -->
-      <video
-        class="hero__bg-video"
-        autoplay
-        muted
-        loop
-        playsinline
-        preload="none"
-        poster="assets/images/hero-poster.jpg"
-        aria-hidden="true">
-        <source src="assets/videos/hero.mp4" type="video/mp4" />
-      </video>
-
-      <!-- Gradient overlay — improves text legibility over any video content -->
-      <div class="hero__overlay" aria-hidden="true"></div>
-
-      <div class="hero__content">
-        <p class="hero__eyebrow reveal">Rebecca Carter, Artist</p>
-
-        <h1 class="hero__headline reveal reveal-delay-1" id="heroTagline">
-          Where voice becomes art
-        </h1>
-
-        <p class="hero__tagline reveal reveal-delay-2" id="heroSubtitle">
-          Original work rooted in exploration of the human experience and a deep need for connection.
-        </p>
-
-        <div class="hero__ctas reveal reveal-delay-3">
-          <a href="pages/portfolio.html" class="btn btn--filled-light btn--lg">
-            View Works
-          </a>
-          <a href="pages/shop.html" class="btn btn--light btn--lg">
-            Shop Now
-          </a>
-        </div>
+    <section class="desk" aria-label="Scrapbook">
+      <h1 class="sr-only">Rebecca Carter, artist</h1>
+      <nav class="tabs" aria-label="Scrapbook sections"><a href="#cover" class="t0">Cover</a><a href="#small-wonders" class="t1">Small Wonders <small>on now</small></a><a href="#invitation" class="t2">28 Years <small>Jan 21</small></a><a href="#rebecca" class="t3">Rebecca</a><a href="#keep-going" class="t4">Explore</a></nav>
+      <div class="book" id="book">
+        <article class="page cover" id="cover" aria-label="Cover"><figure class="print bleed"><img src="assets/art/cover.jpg" style="object-position:12% 50%" alt="Ink and watercolor abstract by Rebecca Carter, with green and blue forms on a pink ground" /></figure><div class="label"><p class="cover-name">Rebecca Carter</p><p id="heroTagline">Where voice becomes art</p></div><p class="hand turn">drag to open →</p></article>
+        <article class="page " id="contents" aria-label="Contents"><h2>Two shows to explore</h2><a class="pick swc" href="#small-wonders"><img src="assets/art/petals.jpg" alt="" draggable="false" /><span><b class="flag">On view now</b><strong>Small Wonders</strong>Twelve little paintings, one for each month. Group show at Hancock Solar Gallery.</span></a><a class="pick yrc" href="#invitation"><i class="strip s2"></i><span><b class="flag" data-opens="2027-01-21">Opens January 21</b><strong>28 Years of My Life</strong>One piece for every year. A solo exhibition by Rebecca Carter.</span></a></article>
+        <article class="page open swo" id="small-wonders" aria-label="Small Wonders, on view now"><b class="flag">On view now</b><h2>Small Wonders</h2><p>Twelve mixed media paintings, one for each month of the year. Every one is 6 by 6 inches.</p><div class="mini"><a href="#january" aria-label="January"><img src="assets/art/petals.jpg" alt="" draggable="false" /></a><a href="#february" aria-label="February"><img src="assets/art/beads.jpg" alt="" draggable="false" /></a><a href="#march" aria-label="March"><img src="assets/art/vines.jpg" alt="" draggable="false" /></a><a href="#april" aria-label="April"><img src="assets/art/lilies.jpg" alt="" draggable="false" /></a><a href="#may" aria-label="May"><img src="assets/art/fern.jpg" alt="" draggable="false" /></a><a href="#june" aria-label="June"><img src="assets/art/p1.jpg" alt="" draggable="false" /></a><a href="#july" aria-label="July"><img src="assets/art/tulips.jpg" alt="" draggable="false" /></a><a href="#august" aria-label="August"><img src="assets/art/redstars.jpg" alt="" draggable="false" /></a><a href="#september" aria-label="September"><img src="assets/art/leaves.jpg" alt="" draggable="false" /></a><a href="#october" aria-label="October"><img src="assets/art/coral.jpg" alt="" draggable="false" /></a><a href="#november" aria-label="November"><img src="assets/art/blocks.jpg" alt="" draggable="false" /></a><a href="#december" aria-label="December"><img src="assets/art/p2.jpg" alt="" draggable="false" /></a></div><dl><dt>Where</dt><dd>Hancock Solar Gallery<br />Baltimore, MD</dd><dt>Opened</dt><dd>December 4, 2026</dd><dt>Type</dt><dd>Group show</dd></dl></article>
+        <article class="page sw" id="january" aria-label="Small Wonders: January"><p class="run">Small Wonders <b>on view now</b></p><h2>January</h2><figure class="print stitch one"><img src="assets/art/petals.jpg" alt="Four dark hanging tassels over a teal and rust abstract" draggable="false" /></figure><p class="spec">6 × 6 inches, mixed media on canvas, 2026</p></article>
+        <article class="page sw" id="february" aria-label="Small Wonders: February"><p class="run">Small Wonders <b>on view now</b></p><h2>February</h2><figure class="print tape one"><img src="assets/art/beads.jpg" alt="Yellow and rust abstract scattered with faceted beads" draggable="false" /></figure><p class="spec">6 × 6 inches, mixed media on canvas, 2026</p></article>
+        <article class="page sw" id="march" aria-label="Small Wonders: March"><p class="run">Small Wonders <b>on view now</b></p><h2>March</h2><figure class="print stitch one"><img src="assets/art/vines.jpg" alt="Green vines on an orange sky with clear bead flowers" draggable="false" /></figure><p class="spec">6 × 6 inches, mixed media on canvas, 2026</p></article>
+        <article class="page sw" id="april" aria-label="Small Wonders: April"><p class="run">Small Wonders <b>on view now</b></p><h2>April</h2><figure class="print tape has"><img src="assets/art/lilies.jpg" alt="Lime green lilies on pale blue with cobalt bead lines" draggable="false" /></figure><figure class="print b"><img src="assets/art/lilies-close.jpg" alt="Close-up: Lime green lilies on pale blue with cobalt bead lines" draggable="false" /></figure><p class="spec">6 × 6 inches, mixed media on canvas, 2026</p></article>
+        <article class="page sw" id="may" aria-label="Small Wonders: May"><p class="run">Small Wonders <b>on view now</b></p><h2>May</h2><figure class="print stitch has"><img src="assets/art/fern.jpg" alt="Green beaded fronds with two pink bead flowers" draggable="false" /></figure><figure class="print b"><img src="assets/art/fern-close.jpg" alt="Close-up: Green beaded fronds with two pink bead flowers" draggable="false" /></figure><p class="spec">6 × 6 inches, mixed media on canvas, 2026</p></article>
+        <article class="page sw" id="june" aria-label="Small Wonders: June"><p class="run">Small Wonders <b>on view now</b></p><h2>June</h2><figure class="print tape has"><img src="assets/art/p1.jpg" alt="Orange and green abstract hung with curling pink glass drops" draggable="false" /></figure><figure class="print b"><img src="assets/art/p1-close.jpg" alt="Close-up: Orange and green abstract hung with curling pink glass drops" draggable="false" /></figure><p class="spec">6 × 6 inches, mixed media on canvas, 2026</p></article>
+        <article class="page sw" id="july" aria-label="Small Wonders: July"><p class="run">Small Wonders <b>on view now</b></p><h2>July</h2><figure class="print stitch has"><img src="assets/art/tulips.jpg" alt="Red tulips with rows of yellow glass beads on a green ground" draggable="false" /></figure><figure class="print b"><img src="assets/art/tulips-close.jpg" alt="Close-up: Red tulips with rows of yellow glass beads on a green ground" draggable="false" /></figure><p class="spec">6 × 6 inches, mixed media on canvas, 2026</p></article>
+        <article class="page sw" id="august" aria-label="Small Wonders: August"><p class="run">Small Wonders <b>on view now</b></p><h2>August</h2><figure class="print tape has"><img src="assets/art/redstars.jpg" alt="Blue and white star-shaped flowers on red, with shell discs at their centers" draggable="false" /></figure><figure class="print b"><img src="assets/art/redstars-close.jpg" alt="Close-up: Blue and white star-shaped flowers on red, with shell discs at their centers" draggable="false" /></figure><p class="spec">6 × 6 inches, mixed media on canvas, 2026</p></article>
+        <article class="page sw" id="september" aria-label="Small Wonders: September"><p class="run">Small Wonders <b>on view now</b></p><h2>September</h2><figure class="print stitch one"><img src="assets/art/leaves.jpg" alt="Abstract in green and peach with frosted glass petals and pink beads" draggable="false" /></figure><p class="spec">6 × 6 inches, mixed media on canvas, 2026</p></article>
+        <article class="page sw" id="october" aria-label="Small Wonders: October"><p class="run">Small Wonders <b>on view now</b></p><h2>October</h2><figure class="print tape one"><img src="assets/art/coral.jpg" alt="Red coral-like form on yellow with small bead flowers" draggable="false" /></figure><p class="spec">6 × 6 inches, mixed media on canvas, 2026</p></article>
+        <article class="page sw" id="november" aria-label="Small Wonders: November"><p class="run">Small Wonders <b>on view now</b></p><h2>November</h2><figure class="print stitch one"><img src="assets/art/blocks.jpg" alt="Red and yellow blocks laid like bricks, dotted with clear beads" draggable="false" /></figure><p class="spec">6 × 6 inches, mixed media on canvas, 2026</p></article>
+        <article class="page sw" id="december" aria-label="Small Wonders: December"><p class="run">Small Wonders <b>on view now</b></p><h2>December</h2><figure class="print tape one"><img src="assets/art/p2.jpg" alt="Red, blue and green shapes with three faceted glass drops" draggable="false" /></figure><p class="spec">6 × 6 inches, mixed media on canvas, 2026</p></article>
+        <article class="page open yro" id="invitation" aria-label="28 Years of My Life, the invitation"><b class="flag" data-opens="2027-01-21">Opens January 21</b><p class="hand">You are invited to</p><h2>28 Years of My Life</h2><p>A solo art exhibition by Rebecca Carter</p><div class="strip s1" role="img" aria-label="Strip of artwork details from the show invitation"></div><dl><dt>When</dt><dd>January 21, 2027<br />Reception from 4 to 6 pm</dd><dt>Where</dt><dd>42 Village Square<br />Baltimore, MD 21210<br />There is plenty of parking.</dd><dt>Hosted by</dt><dd>Monument Sotheby’s International Realty</dd></dl></article>
+        <article class="page yr" id="about-the-show" aria-label="About the show"><p class="run">28 Years of My Life <b data-opens="2027-01-21">opens January 21</b></p><h2>About the show</h2><p class="big">As I reflect on 28 years of my life, it feels so vast yet short in time. There are many who never made it to 28 and so many that would view 28 as still very young. This exhibition is deeply personal to me as it displays my voice of life transitions, joys, growth, achievements, disappointments, relationships, all throughout each year of my life.</p><div class="strip s2" role="img" aria-label="Strip of artwork details from the show invitation"></div></article>
+        <article class="page yr" id="the-work" aria-label="More than the canvas"><p class="run">28 Years of My Life <b data-opens="2027-01-21">opens January 21</b></p><h2>More than the canvas</h2><p>When stepping back to view my work, each abstract piece is unique with mixed media varying from gouache, ink, vintage glass flowers, glass beads, thread, and the smallest amount of acrylic paint and a top coat varnish. As I approached this series and found my voice, I was extremely fascinated with the idea of the experience of the artwork being more than the canvas itself.</p><p>My main focus is to create art where the viewer fastens their personal experiences to a piece in such a way that it creates a strong, unique, and individual connection with the work. One’s own voice.</p></article>
+        <article class="page yr" id="years" aria-label="Choose your direction"><p class="run">28 Years of My Life <b data-opens="2027-01-21">opens January 21</b></p><h2>How will you travel through 28 years?</h2><p>Do you follow each piece as they lay on the wall? Do you start from my last year of life and travel backwards, ending up with the year I entered into this world? Do you dare to experience 28 years from my point of view, starting with birth and moving to the present day?</p><div class="choose" role="group" aria-label="Order of the years"><button type="button" data-dir="1" aria-pressed="true">Start at the beginning</button><button type="button" data-dir="-1" aria-pressed="false">Start from today</button></div></article>
+        <article class="page yr ypage" id="years-1" aria-label="The 28 years, page 1 of 4"><p class="run">28 Years of My Life <b data-opens="2027-01-21">opens January 21</b></p><div class="strip s1" role="img" aria-label="Strip of artwork details from the show invitation"></div><ol class="years"><li><b>1998–1999</b><span>The Start</span></li><li><b>2000</b><span>Taking It In</span></li><li><b>2001</b><span>Personality</span></li><li><b>2002</b><span>Laughter</span></li><li><b>2003</b><span>Becoming a Sister</span></li><li><b>2004</b><span>Sharing the Spotlight</span></li><li><b>2005</b><span>Within the Cul De Sac</span></li></ol></article>
+        <article class="page yr ypage" id="years-2" aria-label="The 28 years, page 2 of 4"><p class="run">28 Years of My Life <b data-opens="2027-01-21">opens January 21</b></p><div class="strip s2" role="img" aria-label="Strip of artwork details from the show invitation"></div><ol class="years"><li><b>2006</b><span>You are Social for a Homeschooler</span></li><li><b>2007</b><span>Finding Self</span></li><li><b>2008</b><span>Hosting and Being Hosted</span></li><li><b>2009</b><span>Friends Move</span></li><li><b>2010</b><span>My first Dance</span></li><li><b>2011</b><span>Self Expression</span></li><li><b>2012</b><span>Consciousness of Self</span></li></ol></article>
+        <article class="page yr ypage" id="years-3" aria-label="The 28 years, page 3 of 4"><p class="run">28 Years of My Life <b data-opens="2027-01-21">opens January 21</b></p><div class="strip s3" role="img" aria-label="Strip of artwork details from the show invitation"></div><ol class="years"><li><b>2013</b><span>French Braiding</span></li><li><b>2014</b><span>Learning to Handle Conflict</span></li><li><b>2015</b><span>The Ideas Are There</span></li><li><b>2016</b><span>Exploration of Identity and Passion</span></li><li><b>2017</b><span>Register for Your Passport</span></li><li><b>2018</b><span>First Heartbreak</span></li><li><b>2019</b><span>New People and Places</span></li></ol></article>
+        <article class="page yr ypage" id="years-4" aria-label="The 28 years, page 4 of 4"><p class="run">28 Years of My Life <b data-opens="2027-01-21">opens January 21</b></p><div class="strip s1" role="img" aria-label="Strip of artwork details from the show invitation"></div><ol class="years"><li><b>2020</b><span>Loss of Experience</span></li><li><b>2021</b><span>Finding Momentum</span></li><li><b>2022</b><span>Food Service, Death of a Grandparent and Community</span></li><li><b>2023</b><span>Add Traveler to the Resume</span></li><li><b>2024</b><span>The French Twist Date That Changed Everything</span></li><li><b>2025</b><span>New Job… Burnout</span></li><li><b>2026</b><span>The Year of Change</span></li></ol></article>
+        <article class="page p-yellow" id="rebecca" aria-label="About Rebecca"><h2>About Rebecca</h2><p>Rebecca Carter graduated with honors, Summa Cum Laude, from York College of Pennsylvania with a major in Fine Art, and minors in Art History, Photography, Visual Communication, and Speech Communication.</p><p>In 2022 she was selected for a residency in Barcelona, Spain. Recent shows include <i>A Year in the Making</i>, <i>The Imperfect Frame – Unfocused</i> and <i>Small Wonders</i>.</p><p><a href="#cv">Read the full CV</a></p><figure class="print tape low"><img src="assets/art/p1-close.jpg" alt="Close-up: Orange and green abstract hung with curling pink glass drops" /></figure></article>
+        <article class="page go-page" id="keep-going" aria-label="Explore"><h2>Keep going</h2><ul class="go"><li><a href="#works">See all the works</a></li><li><a href="#photography">See her photographs</a></li><li><a href="#shop">Visit the shop</a></li><li><a href="#commission">Commission a painting</a></li><li><a href="#shows">Shows</a></li><li><a href="#print-club">Print Club</a></li></ul><p class="hand">say hello: <a href="mailto:visualartrc@gmail.com">visualartrc@gmail.com</a></p></article>
+        <article class="page cover" id="back-cover" aria-label="Back cover"><figure class="print bleed"><img src="assets/art/lilies-close.jpg" alt="Close-up: Lime green lilies on pale blue with cobalt bead lines" /></figure><div class="label"><p class="hand">Thank you for looking</p><p><a href="#cover">Back to the start</a></p></div></article>
       </div>
-
-      <!-- Scroll indicator -->
-      <div class="scroll-indicator" aria-hidden="true">
-        <span class="scroll-indicator__text">Scroll</span>
-        <svg width="14" height="22" viewBox="0 0 14 22" fill="none"
-             xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <line x1="7" y1="0" x2="7" y2="16" stroke="currentColor" stroke-width="1.25"/>
-          <polyline points="1,11 7,18 13,11" fill="none" stroke="currentColor" stroke-width="1.25"/>
-        </svg>
+      <div class="riffle">
+        <button type="button" id="bookPrev" aria-label="Previous page">‹</button>
+        <input type="range" id="bookSlide" min="0" max="25" value="0" aria-label="Flick through the pages" />
+        <button type="button" id="bookNext" aria-label="Next page">›</button>
       </div>
-
+      <p class="how"><span id="bookAt" aria-live="polite"></span> <span id="bookHow">Drag a page to turn it. Tap a picture to pick it up.</span></p>
+      <dialog class="lift" id="lift" aria-label="Picture, enlarged"><img alt="" /><p class="hand"></p><button type="button" aria-label="Put the picture back">Put it back</button></dialog>
     </section>
 
 
@@ -90,31 +67,21 @@
       <div class="container">
         <div class="about-grid">
 
-          <!-- Left: portrait / studio photo
-               Replace .placeholder with:
-               <img src="assets/images/rebecca-portrait.jpg"
-                    alt="Rebecca Carter in her studio"
-                    loading="lazy" />              -->
-          <!-- SWAP: Rebecca's photo goes here -->
-          <div class="about-image reveal">
-            <div class="placeholder">Studio portrait</div>
-          </div>
+          <div class="about-image reveal"><figure class="print tape"><img src="assets/art/p1-close.jpg" alt="Close-up: Orange and green abstract hung with curling pink glass drops" /><figcaption>glass drops, up close</figcaption></figure></div>
 
           <!-- Right: bio -->
           <div class="about-text">
-            <h4 class="label reveal">About the Artist</h4>
+            <p class="label reveal">About the Artist</p>
 
             <h2 id="about-heading" class="reveal reveal-delay-1">
               Painter. Photographer.<br />Mixed media artist.
             </h2>
 
-            <p class="reveal reveal-delay-2" id="aboutBlurb">
-              Rebecca Carter graduated with honors, Summa Cum Laude, from York College of Pennsylvania earning a Bachelor of Arts Degree with a major in Fine Art. She has earned minors in Art History, Photography, Visual Communication, and Speech Communication. Her membership in the honor societies of Phi Theta Kappa and Delta Alpha Pi afforded her an opportunity to receive competitive awards such as the All-Maryland Academic Scholarship, as well as the Coca Cola Gold Scholar. In addition to this, she was inducted into the Alpha Chi National Honor Society. Three of her mixed media pieces were selected into the distinguished Emerging Visions: Undergraduate Juried Show in 2019 at Creative York, York, PA. This series was awarded Best in Show in that exhibition. Additionally, she had her work featured on the cover of The York Review (Vol. 26, 2020) and one of her paintings was selected to hang as a banner design in the WeCo District of downtown York, PA. Most recently, Rebecca had a group show in The Art Lab at Creative York in York, PA, A Year in the Making in 2024, Returning: Alumni an Exhibition in Gallery Hall at Marketview Art in York, PA, 2024, and a solo show at the The Grotto in York, PA in 2025, The Imperfect Frame — Unfocused.
-            </p>
+            <p class="reveal reveal-delay-2" id="aboutBlurb">Rebecca Carter graduated with honors, Summa Cum Laude, from York College of Pennsylvania earning a Bachelor of Arts Degree with a major in Fine Art. She has earned minors in Art History, Photography, Visual Communication, and Speech Communication. Her membership in the honor societies of Phi Theta Kappa and Delta Alpha Pi afforded her an opportunity to receive competitive awards such as the All-Maryland Academic Scholarship, as well as the Coca Cola Gold Scholar. In addition to this, she was inducted into the Alpha Chi National Honor Society. Three of her mixed media pieces were selected into the distinguished Emerging Visions: Undergraduate Juried Show in 2019 at Creative York, York, PA. This series was awarded Best in Show in that exhibition. Additionally, she had her work featured on the cover of The York Review (Vol. 26, 2020) and one of her paintings was selected to hang as a banner design in the WeCo District of downtown York, PA. Additionally, in 2022 she was selected for a residency in Barcelona, Spain, where she was asked to photograph a Vans Off the Wall Sponsored Event. In recent years, Rebecca had a group show in 2024 at The Art Lab at Creative York in York, PA, A Year in the Making, and a solo show at The Grotto in York, PA in 2025, The Imperfect Frame – Unfocused. Her most recent endeavor was a group show at Hancock Solar Gallery in Baltimore, MD, Small Wonders, 2026.</p>
 
-            <a href="pages/cv.html"
+            <a href="#cv"
                class="btn reveal reveal-delay-3"
-               aria-label="Read Rebecca's full biography and CV">
+               >
               Read More
             </a>
           </div>
@@ -147,7 +114,7 @@
 
         <div class="section-header reveal">
           <h2 id="featured-heading">Featured Works</h2>
-          <a href="pages/portfolio.html" aria-label="View all works">View All &rarr;</a>
+          <a href="#works" aria-label="View all works">View All &rarr;</a>
         </div>
 
         <!--
@@ -157,60 +124,10 @@
                  alt="Work title, medium, dimensions, year"
                  loading="lazy" />
         -->
-        <div class="artwork-grid artwork-grid--3">
-
-          <div class="artwork-card reveal">
-            <a href="pages/portfolio.html" aria-label="View Threshold I">
-              <div class="artwork-card__image">
-                <!-- REPLACE: swap this div with <img src="assets/images/threshold-i.jpg" alt="Threshold I" loading="lazy"> -->
-                <div class="placeholder" style="background:#E8E0D0; flex-direction:column; gap:10px; color:#A89880;">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true"><rect x="3" y="3" width="38" height="38" rx="2" stroke="#A89880" stroke-width="2"/><rect x="8" y="8" width="28" height="28" rx="1" stroke="#A89880" stroke-width="1.5"/><path d="M8 30 L16 20 L22 26 L28 18 L36 30" stroke="#A89880" stroke-width="1.5" fill="none" stroke-linejoin="round"/><circle cx="28" cy="15" r="3" stroke="#A89880" stroke-width="1.5"/></svg>
-                  <span style="font-size:10px; letter-spacing:0.1em; text-transform:uppercase; font-family:sans-serif;">Artwork photo coming soon</span>
-                </div>
-              </div>
-            </a>
-            <div class="artwork-card__meta">
-              <p class="artwork-card__title">Threshold I</p>
-              <p class="artwork-card__medium">Watercolor on linen &middot; 24 &times; 31 in. &middot; 2024</p>
-            </div>
-          </div>
-
-          <div class="artwork-card reveal reveal-delay-1">
-            <a href="pages/portfolio.html" aria-label="View Still Ground">
-              <div class="artwork-card__image">
-                <!-- REPLACE: swap this div with <img src="assets/images/still-ground.jpg" alt="Still Ground" loading="lazy"> -->
-                <div class="placeholder" style="background:#E8E0D0; flex-direction:column; gap:10px; color:#A89880;">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true"><rect x="3" y="3" width="38" height="38" rx="2" stroke="#A89880" stroke-width="2"/><rect x="8" y="8" width="28" height="28" rx="1" stroke="#A89880" stroke-width="1.5"/><path d="M8 30 L16 20 L22 26 L28 18 L36 30" stroke="#A89880" stroke-width="1.5" fill="none" stroke-linejoin="round"/><circle cx="28" cy="15" r="3" stroke="#A89880" stroke-width="1.5"/></svg>
-                  <span style="font-size:10px; letter-spacing:0.1em; text-transform:uppercase; font-family:sans-serif;">Artwork photo coming soon</span>
-                </div>
-              </div>
-            </a>
-            <div class="artwork-card__meta">
-              <p class="artwork-card__title">Still Ground</p>
-              <p class="artwork-card__medium">Watercolor on canvas &middot; 20 &times; 24 in. &middot; 2024</p>
-            </div>
-          </div>
-
-          <div class="artwork-card reveal reveal-delay-2">
-            <a href="pages/portfolio.html" aria-label="View Morning Field (Print)">
-              <div class="artwork-card__image">
-                <!-- REPLACE: swap this div with <img src="assets/images/morning-field.jpg" alt="Morning Field" loading="lazy"> -->
-                <div class="placeholder" style="background:#E8E0D0; flex-direction:column; gap:10px; color:#A89880;">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true"><rect x="3" y="3" width="38" height="38" rx="2" stroke="#A89880" stroke-width="2"/><rect x="8" y="8" width="28" height="28" rx="1" stroke="#A89880" stroke-width="1.5"/><path d="M8 30 L16 20 L22 26 L28 18 L36 30" stroke="#A89880" stroke-width="1.5" fill="none" stroke-linejoin="round"/><circle cx="28" cy="15" r="3" stroke="#A89880" stroke-width="1.5"/></svg>
-                  <span style="font-size:10px; letter-spacing:0.1em; text-transform:uppercase; font-family:sans-serif;">Artwork photo coming soon</span>
-                </div>
-              </div>
-            </a>
-            <div class="artwork-card__meta">
-              <p class="artwork-card__title">Morning Field</p>
-              <p class="artwork-card__medium">Screenprint, ed. of 20 &middot; 2024</p>
-            </div>
-          </div>
-
-        </div>
+        <div class="artwork-grid artwork-grid--3"><div class="artwork-card"><a href="#works"><figure class="print "><img src="assets/art/vines.jpg" alt="Green vines on an orange sky with clear bead flowers" /><figcaption>March</figcaption></figure></a></div><div class="artwork-card"><a href="#works"><figure class="print "><img src="assets/art/fern.jpg" alt="Green beaded fronds with two pink bead flowers" /><figcaption>May</figcaption></figure></a></div><div class="artwork-card"><a href="#works"><figure class="print "><img src="assets/art/coral.jpg" alt="Red coral-like form on yellow with small bead flowers" /><figcaption>October</figcaption></figure></a></div></div>
 
         <div style="text-align:center; margin-top:var(--sp-12);" class="reveal">
-          <a href="pages/portfolio.html" class="btn">View All Works</a>
+          <a href="#works" class="btn">View All Works</a>
         </div>
 
       </div>
@@ -220,38 +137,30 @@
     <!-- ========================================================
          ⑤ UPCOMING SHOW CALLOUT — dark ink banner
          ======================================================== -->
+    <section class="now-on" aria-labelledby="now-heading">
+      <div class="container">
+        <img src="assets/art/p2.jpg" alt="December, from Small Wonders: red, blue and green shapes with three faceted glass drops" loading="lazy" />
+        <div>
+          <b class="flag">On view now</b>
+          <h2 id="now-heading">Small Wonders</h2>
+          <p>Twelve 6 by 6 inch paintings, one for each month of the year. Group show at Hancock Solar Gallery, Baltimore, MD. Opened December 4, 2026.</p>
+          <a href="#works" class="btn">See all twelve</a>
+        </div>
+      </div>
+    </section>
+
     <section class="show-callout" aria-labelledby="show-heading" id="upcomingShowSection">
       <div class="container">
 
         <div id="upcomingShowContent">
-          <p class="show-callout__label reveal">Upcoming Exhibition</p>
-
-          <!--
-            UPDATE: Replace placeholder show name, date range, venue name, and
-            address once confirmed. The decorative date block (right column)
-            uses the opening night day.
-          -->
-          <h2 id="show-heading" class="reveal reveal-delay-1">
-            Drawn to the Skin
-          </h2>
-
-          <div class="show-callout__meta reveal reveal-delay-2">
-            <span>June 2025</span>
-            <strong>
-              [Tattoo Studio Name], York, Pennsylvania
-            </strong>
-            <span>
-              A group exhibition celebrating the intersection of tattooing, painting,
-              and printmaking. Rebecca will show five new paintings alongside works
-              by local and regional artists.
-            </span>
+          <b class="flag" data-opens="2027-01-21">Opens January 21</b>
+          <h2 id="show-heading">28 Years of My Life</h2>
+          <div class="show-callout__meta">
+            <span>January 21, 2027. Reception from 4 to 6 pm.</span>
+            <strong>42 Village Square, Baltimore, MD 21210</strong>
+            <span>A solo art exhibition by Rebecca Carter, hosted by Monument Sotheby’s International Realty. There is plenty of parking.</span>
           </div>
-
-          <a href="pages/shows.html"
-             class="btn btn--light reveal reveal-delay-3"
-             aria-label="Learn more about the June show in York PA">
-            Learn More
-          </a>
+          <a href="#shows" class="btn btn--light">About the show</a>
         </div>
 
         <!--
@@ -268,21 +177,17 @@
             </span>
           </div>
           <div class="reveal reveal-delay-3" style="display:flex; gap:var(--sp-4); margin-top:var(--sp-4);">
-            <a href="pages/shop.html" class="btn btn--light">
+            <a href="#shop" class="btn btn--light">
               Shop
-            </a>
-            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--light">
-              <!-- SWAP: eBay store URL -->
-              eBay Store
             </a>
           </div>
         </div>
 
         <!-- Decorative date block — hidden on tablet/mobile via CSS -->
         <div class="show-callout__date-block" aria-hidden="true">
-          <span class="show-callout__month">June</span>
-          <span class="show-callout__day">06</span>
-          <span class="show-callout__year">2025</span>
+          <span class="show-callout__month">January</span>
+          <span class="show-callout__day">21</span>
+          <span class="show-callout__year">2027</span>
         </div>
 
       </div>
@@ -312,11 +217,11 @@
             </p>
 
             <p class="reveal reveal-delay-2">
-              New episodes every other week. Watch on Instagram, or catch up in the
+              Watch new episodes on Instagram, or catch up in the
               Print Club archive.
             </p>
 
-            <a href="pages/print-club.html"
+            <a href="#print-club"
                class="btn btn--sage reveal reveal-delay-3"
                aria-label="Explore Print Club episodes">
               Explore Print Club
@@ -345,7 +250,7 @@
             <div class="video-embed" role="img" aria-label="Print Club featured episode, video placeholder">
               <div class="placeholder">
                 <span>Featured Episode</span>
-                <span class="placeholder__sub">Replace with YouTube embed</span>
+                <span class="placeholder__sub">Video coming soon</span>
               </div>
             </div>
           </div>
@@ -386,24 +291,9 @@
 
           <!-- Right: form -->
           <div class="reveal reveal-delay-1">
-
-            <!--
-              BACKEND REQUIRED — This form uses Formspree for zero-config submissions.
-
-              Setup (free tier handles 50 submissions/month):
-              1. Sign up at formspree.io
-              2. Click "New Form", give it a name, and copy the form endpoint URL
-              3. Replace "YOUR_FORM_ID" in the action attribute below
-              4. Formspree will email Rebecca with each submission
-
-              Alternative: replace the action with any serverless function endpoint
-              (Netlify Forms, AWS Lambda, etc.) — see README for details.
-            -->
             <form
               class="form"
-              id="artistSignupForm"
-              action="https://formspree.io/f/YOUR_FORM_ID"
-              method="POST">
+              id="artistSignupForm">
 
               <!-- Honeypot spam field — hidden from real users -->
               <input type="text" name="_gotcha" style="display:none" tabindex="-1" />
@@ -472,7 +362,7 @@
             <!-- Legal disclaimer -->
             <p class="legal-disclaimer">
               By submitting this form, you agree to our
-              <a href="pages/print-club.html#legal">Privacy Policy</a>.
+              <a href="#privacy">Privacy Policy</a>.
               Your information will only be used to contact you about Print Club
               opportunities and will never be sold to third parties.
             </p>
@@ -481,64 +371,1073 @@
         </div>
       </div>
     </section>
-
-
   </main>
 
-  <!-- ⑧ FOOTER — injected by main.js -->
+  <main class="view" data-view="works" id="works" hidden>
+
+    <!-- ============================================================
+         HERO BANNER
+         ============================================================ -->
+    <div class="portfolio-hero container">
+      <p class="portfolio-hero__eyebrow">Rebecca Carter</p>
+      <h1 class="reveal">Works</h1>
+      <p class="portfolio-hero__lead reveal reveal-delay-1">
+        Paintings in gouache, ink, and mixed media, alongside a growing body
+        of photography.
+      </p>
+    </div>
+
+
+    <!-- ============================================================
+         TAB BAR — sticky, switches between Paintings and Photography
+         ============================================================ -->
+    <div class="tab-bar" role="tablist" aria-label="Portfolio views">
+      <div class="container">
+        <div class="tab-bar__inner">
+          <button
+            class="tab-btn is-active"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-paintings"
+            data-tab="paintings"
+            id="tab-paintings">
+            Paintings
+          </button>
+          <button
+            class="tab-btn"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-photography"
+            data-tab="photography"
+            id="tab-photography">
+            Photography
+          </button>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ============================================================
+         MAIN CONTENT — panels toggled by tab JS
+         ============================================================ -->
+    <div class="section container">
+
+
+      <!-- ──────────────────────────────────────────────────────────
+           PAINTINGS PANEL
+           ────────────────────────────────────────────────────────── -->
+      <div
+        class="tab-panel is-active"
+        id="panel-paintings"
+        role="tabpanel"
+        aria-labelledby="tab-paintings">
+
+        <!-- Category selector: switches between Originals and the other product categories below -->
+        <div class="filter-row" aria-label="Filter paintings by category" style="margin-bottom:var(--sp-2);">
+          <div class="filter-group" role="group" aria-label="Filter by category">
+            <span class="filter-group__label">Category</span>
+            <button class="filter-btn is-active" data-p-category="originals"  aria-label="Originals">Originals</button>
+            <button class="filter-btn"           data-p-category="prints"    aria-label="Prints">Prints</button>
+            <button class="filter-btn"           data-p-category="magnets"   aria-label="Magnets">Magnets</button>
+            <button class="filter-btn"           data-p-category="ornaments" aria-label="Ornaments">Ornaments</button>
+          </div>
+        </div>
+
+        <!-- ORIGINALS: the existing filterable gallery of one-of-a-kind paintings -->
+        <div id="categoryPanel-originals" class="category-panel">
+
+        <!-- Results count -->
+        <p class="text-xs text-muted" id="paintingsCount"
+           style="margin-bottom:var(--sp-6);" aria-live="polite"></p>
+
+        <!--
+          Paintings grid: rendered from data/paintings.json by the script
+          near the bottom of this page. To add, edit, or remove a painting,
+          update that file only (category: "originals" for this section).
+        -->
+        <h2 class="sr-only">Paintings</h2>
+        <div class="artwork-grid artwork-grid--3" id="paintingsGrid">
+</div><!-- /paintingsGrid -->
+
+        <p class="no-results" id="paintingsNoResults" hidden aria-live="polite">
+          No paintings match the selected filters.
+        </p>
+
+        </div><!-- /categoryPanel-originals -->
+
+        <!-- PRINTS -->
+        <div id="categoryPanel-prints" class="category-panel" style="display:none;">
+          <!-- SWAP: Prints images -->
+          <div class="artwork-grid artwork-grid--3">
+</div>
+        </div>
+
+        <!-- MAGNETS -->
+        <div id="categoryPanel-magnets" class="category-panel" style="display:none;">
+          <!-- SWAP: Magnets images -->
+          <div class="artwork-grid artwork-grid--3">
+</div>
+        </div>
+
+        <!-- ORNAMENTS -->
+        <div id="categoryPanel-ornaments" class="category-panel" style="display:none;">
+          <!-- SWAP: Ornaments images -->
+          <div class="artwork-grid artwork-grid--3">
+</div>
+        </div>
+
+      </div><!-- /panel-paintings -->
+
+
+      <!-- ──────────────────────────────────────────────────────────
+           PHOTOGRAPHY PANEL — pure gallery, no filters
+           ────────────────────────────────────────────────────────── -->
+      <div
+        class="tab-panel"
+        id="panel-photography"
+        role="tabpanel"
+        aria-labelledby="tab-photography">
+
+        <!-- Gallery intro -->
+        <p class="reveal" style="margin-bottom:var(--sp-8);color:var(--ink-mid);">
+          A growing archive of photographic work.
+        </p>
+
+        <!-- Count kept for JS compatibility — hidden visually -->
+        <p class="text-xs text-muted" id="photosCount" style="display:none;" aria-live="polite"></p>
+
+        <!--
+          Rendered from data/photography.json by the script near the
+          bottom of this page, grouped by each photo's "category" field
+          (Portraits, Documentary & Events, Nature & Still Life, Travel &
+          Places are placeholder categories; Rebecca can re-sort photos
+          into accurate series/subjects by editing that field).
+        -->
+        <h2 class="sr-only">Photography</h2>
+        <div id="photoGrid">
+</div><!-- /photoGrid -->
+
+        <p class="no-results" id="photosNoResults" hidden aria-live="polite">
+          No photographs match the selected year.
+        </p>
+
+        <!-- Selective availability note: low-key, "open to inquiries" not "book now" -->
+        <div class="in-store-banner reveal" style="margin-top:var(--sp-12);">
+          <p class="in-store-banner__label">Open to Inquiries</p>
+          <p>
+            Rebecca is selectively open to family photos, outdoor headshots (not studio),
+            and engagement or couple photos (post-engagement).
+            <a href="mailto:visualartrc@gmail.com" style="border-bottom:1px solid var(--border-color);">Get in touch</a>
+            to inquire.
+          </p>
+        </div>
+
+        <!-- Buy prints: link to the relevant shop category -->
+        <!-- SWAP: once Prompt 4 splits the shop into distinct categories, point this at Photography Prints specifically -->
+        <div class="in-store-banner reveal" style="margin-top:var(--sp-6);">
+          <p class="in-store-banner__label">Prints Available</p>
+          <p>
+            Prints of select photographs are available in the
+            <a href="#shop" style="border-bottom:1px solid var(--border-color);">shop</a>.
+          </p>
+        </div>
+
+
+      </div><!-- /panel-photography -->
+
+    </div><!-- /.section -->
+  </main>
+
+  <main class="view" data-view="shop" id="shop" hidden>
+
+    <!-- ============================================================
+         PAGE HERO
+         ============================================================ -->
+    <div class="shop-page-hero container">
+      <p class="shop-page-hero__eyebrow reveal">Rebecca Carter</p>
+      <h1 class="reveal reveal-delay-1">Shop</h1>
+      <p class="shop-page-hero__lead reveal reveal-delay-2">
+        Original paintings available to own, handmade goods from the studio,
+        and commissions made to order.
+      </p>
+    </div>
+
+
+    <!-- ============================================================
+         TWO-COLUMN PRODUCT LAYOUT
+         ============================================================ -->
+    <section class="section" aria-label="Products">
+      <div class="container">
+
+        <p class="reveal" style="font-size:var(--text-xs); color:var(--ink-light); margin-bottom:var(--sp-8);">
+          Online checkout isn’t open yet. Send an inquiry and Rebecca will reply by email. See <a href="#refunds">purchases and refunds</a>.
+        </p>
+
+        <div class="shop-columns">
+
+
+          <!-- ── LEFT COLUMN: Originals, Painting Prints, Photography Prints ── -->
+          <div class="shop-col shop-col--left">
+
+            <div class="shop-col__header">
+              <h2>Originals</h2>
+              <span class="shop-col__count" id="originalsCount"></span>
+            </div>
+
+            <!--
+              Rendered from data/paintings.json (category: "originals")
+              by the script near the bottom of this page. To add, edit, or
+              remove a painting, update that file only.
+            -->
+            <div id="originalsList"></div>
+
+            <!-- Note below the Originals list -->
+            <p class="shop-col__note reveal">
+              Prices are on request. All painting purchases are handled directly. Click Inquire and
+              Rebecca will be in touch within 48 hours to discuss payment,
+              framing, and shipping.
+            </p>
+
+            <div class="shop-col__header" style="margin-top:var(--sp-12);">
+              <h2>Painting Prints</h2>
+              <span class="shop-col__count" id="count-paintingPrints"></span>
+            </div>
+
+            <!-- Rendered from data/shopProducts.json (category: "paintingPrints") -->
+            <div id="products-paintingPrints"></div>
+
+            <div class="shop-col__header" style="margin-top:var(--sp-12);">
+              <h2>Photography Prints</h2>
+              <span class="shop-col__count" id="count-photographyPrints"></span>
+            </div>
+
+            <!-- Rendered from data/shopProducts.json (category: "photographyPrints") -->
+            <div id="products-photographyPrints"></div>
+
+          </div><!-- /shop-col--left -->
+
+
+          <!-- ── RIGHT COLUMN: Magnets, Ornaments ── -->
+          <div class="shop-col shop-col--right">
+
+            <div class="shop-col__header">
+              <h2>Hand-Painted Magnets</h2>
+              <span class="shop-col__count" id="count-handPaintedMagnets"></span>
+            </div>
+
+            <!-- Rendered from data/shopProducts.json (category: "handPaintedMagnets") -->
+            <div id="products-handPaintedMagnets"></div>
+
+            <div class="shop-col__header" style="margin-top:var(--sp-12);">
+              <h2>Hand-Painted Ornaments</h2>
+              <span class="shop-col__count" id="count-handPaintedOrnaments"></span>
+            </div>
+
+            <!-- Rendered from data/shopProducts.json (category: "handPaintedOrnaments") -->
+            <div id="products-handPaintedOrnaments"></div>
+
+            <!-- In-store availability banner -->
+            <div class="in-store-banner reveal" style="margin-top:var(--sp-12);">
+              <p class="in-store-banner__label">Looking for something else?</p>
+              <p>
+                Not everything Rebecca makes is listed here. To ask about prints,
+                handmade goods, or one-off studio pieces,
+                <a href="mailto:visualartrc@gmail.com?subject=Shop%20question" style="border-bottom:1px solid var(--border-color);">email Rebecca</a>.
+              </p>
+            </div>
+
+          </div><!-- /shop-col--right -->
+
+        </div><!-- /shop-columns -->
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         COMMISSION A PAINTING
+         ============================================================ -->
+    <section class="section commission-section" id="commission"
+             aria-labelledby="commission-heading">
+      <div class="container">
+        <div class="commission-layout">
+
+          <!-- Left: intro -->
+          <div class="commission-intro">
+            <p class="commission-intro__eyebrow reveal">Made for you</p>
+
+            <h2 id="commission-heading" class="reveal reveal-delay-1">
+              Commission a Painting
+            </h2>
+
+            <p class="reveal reveal-delay-2">
+              Every painting Rebecca makes begins with looking: at a place, a feeling,
+              a particular quality of light. A commission starts the same way, but with
+              your story in mind. Whether it's a landscape from a place you love, an
+              abstract built around colors that mean something to you, or something
+              else entirely, get in touch and we'll talk through what's possible.
+            </p>
+
+            <p class="reveal reveal-delay-2">
+              Commissions are accepted on a rolling basis, subject to availability.
+              Turnaround varies by piece.
+            </p>
+
+            <p class="reveal reveal-delay-2">
+              Shipping is calculated separately based on the piece, since larger
+              works may require crating and proper shipping.
+            </p>
+
+            <dl class="commission-details reveal reveal-delay-3">
+              <div class="commission-detail-row">
+                <dt>Turnaround</dt>
+                <dd>Varies by piece</dd>
+              </div>
+              <div class="commission-detail-row">
+                <dt>Deposit</dt>
+                <dd>50% on agreement, 50% on completion</dd>
+              </div>
+              <div class="commission-detail-row">
+                <dt>Shipping</dt>
+                <dd>Calculated separately based on the piece</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Right: form -->
+          <div class="reveal reveal-delay-1">
+            <form
+              class="form"
+              id="commissionForm"
+              novalidate>
+
+              <!-- Hidden fields for Formspree -->
+              <input type="hidden" name="_subject" value="Commission Inquiry" />
+              <input type="text"   name="_gotcha"  style="display:none" tabindex="-1" />
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="commName">Name</label>
+                  <input
+                    class="form-input"
+                    type="text"
+                    id="commName"
+                    name="name"
+                    autocomplete="name"
+                    placeholder="Your full name"
+                    required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="commEmail">Email</label>
+                  <input
+                    class="form-input"
+                    type="email"
+                    id="commEmail"
+                    name="email"
+                    autocomplete="email"
+                    placeholder="you@example.com"
+                    required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="commDesc">Description of piece</label>
+                <textarea
+                  class="form-textarea"
+                  id="commDesc"
+                  name="description"
+                  placeholder="Describe what you have in mind: subject, mood, colors, any reference images you love. The more detail the better."
+                  required></textarea>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="commMedium">Preferred medium</label>
+                <select class="form-select" id="commMedium" name="medium" required>
+                  <option value="">Select&hellip;</option>
+                  <option value="watercolor">Watercolor</option>
+                  <option value="acrylic">Acrylic</option>
+                  <option value="mixed">Mixed media</option>
+                  <option value="not-sure">Not sure yet</option>
+                </select>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="commBudget">Budget range</label>
+                  <select class="form-select" id="commBudget" name="budget" required>
+                    <option value="">Select&hellip;</option>
+                    <option value="under-200">Under $200</option>
+                    <option value="200-500">$200 &ndash; $500</option>
+                    <option value="500-1000">$500 &ndash; $1,000</option>
+                    <option value="1000-plus">$1,000+</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="commSize">Preferred size</label>
+                  <input
+                    class="form-input"
+                    type="text"
+                    id="commSize"
+                    name="size"
+                    placeholder='e.g. "about 24 × 31 in."' />
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                class="btn btn--filled-terra"
+                style="align-self:flex-start; margin-top:var(--sp-2);">
+                Send Inquiry
+              </button>
+
+            </form>
+
+            <!-- Legal disclaimer -->
+            <p class="legal-disclaimer" style="margin-top:var(--sp-5);">
+              Your information is used solely to respond to your commission inquiry.
+              It will not be sold or used for marketing without your consent. See our
+              <a href="#privacy">Privacy Policy</a>.
+            </p>
+
+          </div><!-- /form column -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <main class="view" data-view="shows" id="shows" hidden>
+
+    <!-- ============================================================
+         PAGE HERO
+         ============================================================ -->
+    <div class="page-hero container">
+      <p class="page-hero__label reveal">Rebecca Carter</p>
+      <h1 class="reveal reveal-delay-1">Exhibitions &amp; Shows</h1>
+      <p class="page-hero__lead reveal reveal-delay-2">
+        A record of Rebecca's exhibition history, from solo shows to group exhibitions
+        and community events.
+      </p>
+    </div>
+
+
+    <!-- ============================================================
+         UPCOMING SHOWS
+         ============================================================ -->
+    <section class="section" id="upcoming" aria-labelledby="upcoming-heading">
+      <div class="container">
+
+        <div class="section-header reveal">
+          <h2 id="upcoming-heading">On now and coming up</h2>
+        </div>
+
+        <!--
+          Rendered from data/shows.json by the script near the bottom
+          of this page. To add, edit, or remove a show, update that file
+          only, nothing here needs to change.
+        -->
+        <div id="upcomingShowsContainer"></div>
+
+        <p id="noUpcomingShowsMessage" class="reveal" style="color:var(--ink-mid);" hidden>
+          No upcoming shows right now. Check back soon, or see past exhibitions below.
+        </p>
+
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         PAST EXHIBITIONS
+         Table body (and the galleries below it) are rendered from
+         data/shows.json. To add a show, edit that file.
+         ============================================================ -->
+    <section class="section section--alt" id="past" aria-labelledby="past-heading">
+      <div class="container">
+
+        <div class="section-header reveal">
+          <h2 id="past-heading">Past Exhibitions</h2>
+          <span id="pastShowsCount" class="label"></span>
+        </div>
+
+        <div class="reveal reveal-delay-1"><p class="sample-note">Recent shows. Earlier ones are on the <a href="#cv">CV page</a>.</p>
+          <table class="past-shows-table" aria-label="Past exhibitions">
+            <thead>
+              <tr>
+                <th scope="col">Exhibition</th>
+                <th scope="col">Venue</th>
+                <th scope="col">City</th>
+                <th scope="col">Type</th>
+                <th scope="col">Year</th>
+              </tr>
+            </thead>
+            <tbody id="pastShowsList">
+              <!-- Rendered by JS from SHOWS_DATA below -->
+            </tbody>
+          </table>
+        </div>
+
+        <!--
+          For any past show with images in its SHOWS_DATA entry, a small
+          gallery (and an optional "shop this show" link) renders here so
+          visitors can view work from that specific exhibition.
+        -->
+        <div id="pastShowGalleries"></div>
+
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         STAY IN THE LOOP — email notification signup
+         The "Get Notified" button above scrolls here via href="#notify"
+         ============================================================ -->
+    <section class="section" id="notify" aria-labelledby="notify-heading">
+      <div class="container">
+        <div class="notify-section__inner reveal">
+
+          <h2 id="notify-heading" style="
+              font-size: clamp(var(--text-xl), 3vw, var(--text-2xl));
+              margin-bottom: var(--sp-4);">
+            Stay in the Loop
+          </h2>
+
+          <p style="color:var(--ink-mid); margin-bottom:var(--sp-8); line-height:1.7;">
+            Sign up to be notified when new shows and events are announced.
+          </p>
+
+          <!--
+            NEWSLETTER PROVIDER SETUP
+            Point NEWSLETTER_ENDPOINT (in the script near the bottom of
+            this page) at your provider's subscribe endpoint, e.g. a
+            Mailchimp or Buttondown form action URL.
+          -->
+          <form
+            class="form"
+            id="notifyForm"
+            method="POST"
+            novalidate>
+
+            <input type="text" name="_honeypot" style="display:none" tabindex="-1" />
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="notifyName">Name</label>
+                <input
+                  class="form-input"
+                  type="text"
+                  id="notifyName"
+                  name="name"
+                  autocomplete="given-name"
+                  placeholder="Your name"
+                  required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="notifyEmail">Email</label>
+                <input
+                  class="form-input"
+                  type="email"
+                  id="notifyEmail"
+                  name="email"
+                  autocomplete="email"
+                  placeholder="you@example.com"
+                  required />
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              class="btn btn--filled-terra"
+              style="align-self:flex-start;">
+              Notify Me
+            </button>
+
+          </form>
+
+          <p class="legal-disclaimer" style="margin-top:var(--sp-5);">
+            By signing up, you agree to receive occasional emails about shows and
+            new work. You can unsubscribe at any time. See our
+            <a href="#privacy">Privacy Policy</a> for details.
+          </p>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <main class="view" data-view="print-club" id="print-club" hidden>
+
+    <!-- ============================================================
+         PAGE HERO — sage green accent
+         ============================================================ -->
+    <div class="pc-page-hero container">
+      <p class="pc-page-hero__eyebrow reveal">Instagram Interview Series</p>
+      <h1 class="reveal reveal-delay-1">Print Club</h1>
+      <p class="pc-page-hero__lead reveal reveal-delay-2">
+        Candid conversations with artists, makers, and creatives about practice,
+        community, and the unglamorous reality of sustaining creative work.
+      </p>
+    </div>
+
+
+    <!-- ============================================================
+         INTERVIEWS + DESCRIPTION — two-column layout
+         Interview cards are rendered from the INTERVIEWS array below.
+         To add a new interview, append an object to that array.
+         ============================================================ -->
+    <section class="section" aria-labelledby="interviews-heading">
+      <div class="container">
+        <div class="pc-intro-layout">
+
+          <!-- ── LEFT: description ───────────────────────────────── -->
+          <div class="pc-description reveal">
+
+            <p class="pc-description__eyebrow">About the Series</p>
+
+            <h2 id="interviews-heading">
+              Conversations with artists about their voice, process, studio, and upcoming shows.
+            </h2>
+
+            <!-- REWRITE PENDING: Rebecca will supply copy in her own words -->
+            <p>
+              Print Club is Rebecca's ongoing Instagram interview series, a place
+              for honest, unhurried conversations with painters, printmakers,
+              ceramicists, illustrators, and makers of all kinds.
+            </p>
+
+            <p>
+              Each episode explores the real texture of creative life: how artists
+              sustain a practice, where ideas come from, what failure looks like,
+              and why community matters. No prestige gatekeeping, just people
+              who make things talking openly about the work.
+            </p>
+
+            <p>
+              Follow along on Instagram for full
+              episodes, clips, and behind-the-scenes moments from each conversation.
+            </p>
+            <!-- /REWRITE PENDING -->
+
+            <div style="display:flex; gap:var(--sp-5); flex-wrap:wrap;">
+              <a
+                href="https://www.instagram.com/r.c.artist/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="pc-instagram-link"
+                >
+                @r.c.artist on Instagram
+              </a>
+            </div>
+
+          </div><!-- /pc-description -->
+
+          <!-- ── RIGHT: interview cards (JS-rendered) ────────────── -->
+          <div class="interview-list" id="interviewList" aria-label="Interview archive">
+            <!-- Rendered from INTERVIEWS array in <script> below -->
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         EXAMPLE PHOTOS — a few example stills from the series
+         ============================================================ -->
+    <section class="section section--alt" aria-labelledby="examples-heading">
+      <div class="container">
+
+        <div class="section-header reveal">
+          <h2 id="examples-heading">From the Series</h2>
+        </div>
+
+        <!-- SWAP: Print Club example photos -->
+        <div class="artwork-grid artwork-grid--3">
+          <div class="artwork-card">
+            <div class="artwork-card__image">
+              <div class="placeholder" style="background:#d3e8df; flex-direction:column; gap:10px; color:#2f655b;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true"><rect x="3" y="3" width="38" height="38" rx="2" stroke="#2f655b" stroke-width="2"/><rect x="8" y="8" width="28" height="28" rx="1" stroke="#2f655b" stroke-width="1.5"/><path d="M8 30 L16 20 L22 26 L28 18 L36 30" stroke="#2f655b" stroke-width="1.5" fill="none" stroke-linejoin="round"/><circle cx="28" cy="15" r="3" stroke="#2f655b" stroke-width="1.5"/></svg>
+                <span style="font-size:14px;   ">Episode photo coming soon</span>
+              </div>
+            </div>
+          </div>
+          <div class="artwork-card">
+            <div class="artwork-card__image">
+              <div class="placeholder" style="background:#d3e8df; flex-direction:column; gap:10px; color:#2f655b;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true"><rect x="3" y="3" width="38" height="38" rx="2" stroke="#2f655b" stroke-width="2"/><rect x="8" y="8" width="28" height="28" rx="1" stroke="#2f655b" stroke-width="1.5"/><path d="M8 30 L16 20 L22 26 L28 18 L36 30" stroke="#2f655b" stroke-width="1.5" fill="none" stroke-linejoin="round"/><circle cx="28" cy="15" r="3" stroke="#2f655b" stroke-width="1.5"/></svg>
+                <span style="font-size:14px;   ">Episode photo coming soon</span>
+              </div>
+            </div>
+          </div>
+          <div class="artwork-card">
+            <div class="artwork-card__image">
+              <div class="placeholder" style="background:#d3e8df; flex-direction:column; gap:10px; color:#2f655b;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true"><rect x="3" y="3" width="38" height="38" rx="2" stroke="#2f655b" stroke-width="2"/><rect x="8" y="8" width="28" height="28" rx="1" stroke="#2f655b" stroke-width="1.5"/><path d="M8 30 L16 20 L22 26 L28 18 L36 30" stroke="#2f655b" stroke-width="1.5" fill="none" stroke-linejoin="round"/><circle cx="28" cy="15" r="3" stroke="#2f655b" stroke-width="1.5"/></svg>
+                <span style="font-size:14px;   ">Episode photo coming soon</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         JOIN THE CLUB — membership section
+         ============================================================ -->
+    <section class="section" id="join" aria-labelledby="join-heading">
+      <div class="container" style="max-width:640px; text-align:center;">
+
+        <p class="pc-description__eyebrow reveal" style="justify-content:center;">Membership</p>
+
+        <h2 id="join-heading" class="reveal reveal-delay-1">
+          Join the Club
+        </h2>
+
+        <p class="reveal reveal-delay-2">
+          Members get closer to the process, the studio, and the community behind
+          every episode.
+        </p>
+
+        <p class="reveal reveal-delay-3"
+           style="font-family:var(--font-mono); font-size:var(--text-sm);   color:var(--ink-light); margin-top:var(--sp-6);">
+          Price and member benefits are coming soon.
+        </p>
+
+        <a href="#"
+           id="joinClubBtn"
+           class="btn btn--filled-terra btn--lg reveal reveal-delay-3"
+           style="margin-top:var(--sp-4);"
+           >
+          <!-- SWAP: payment link, e.g., Stripe payment link -->
+          Ask about membership
+        </a>
+
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         ARTIST INTEREST FORM
+         "Want to be featured in Print Club?"
+         ============================================================ -->
+    <section class="section pc-interest-section" id="apply"
+             aria-labelledby="interest-heading">
+      <div class="container">
+        <div class="pc-interest-layout">
+
+          <!-- Left: intro text -->
+          <div class="pc-interest-intro reveal">
+            <p class="pc-interest-intro__eyebrow">Be Featured</p>
+            <h2 id="interest-heading">
+              Want to be featured in Print Club?
+            </h2>
+            <p>
+              Print Club is always looking for its next guest. If you're a working
+              artist, maker, or creative, at any career stage, in any
+              discipline, fill out the form and Rebecca will be in touch.
+            </p>
+            <p>
+              No follower counts, no prestige gatekeeping. Just honest conversations
+              about making things.
+            </p>
+          </div>
+
+          <!-- Right: form -->
+          <div class="reveal reveal-delay-1">
+            <form
+              class="form"
+              id="interestForm"
+              novalidate>
+
+              <input type="hidden" name="_subject" value="Print Club Artist Interest" />
+              <input type="text"   name="_gotcha"  style="display:none" tabindex="-1" />
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="pcName">Name</label>
+                  <input
+                    class="form-input"
+                    type="text"
+                    id="pcName"
+                    name="name"
+                    autocomplete="name"
+                    placeholder="Your full name"
+                    required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="pcEmail">Email</label>
+                  <input
+                    class="form-input"
+                    type="email"
+                    id="pcEmail"
+                    name="email"
+                    autocomplete="email"
+                    placeholder="you@example.com"
+                    required />
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="pcInstagram">Instagram Handle</label>
+                  <input
+                    class="form-input"
+                    type="text"
+                    id="pcInstagram"
+                    name="instagram"
+                    placeholder="@yourhandle"
+                    autocomplete="off" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="pcMedium">Medium / Discipline</label>
+                  <input
+                    class="form-input"
+                    type="text"
+                    id="pcMedium"
+                    name="medium"
+                    placeholder="e.g. oil painting, ceramics, illustration"
+                    required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="pcPractice">Tell us about your practice</label>
+                <textarea
+                  class="form-textarea"
+                  id="pcPractice"
+                  name="practice"
+                  placeholder="What do you make, and why? What are you working on right now? A few sentences is fine."
+                  required></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="btn btn--filled-terra"
+                style="align-self:flex-start;">
+                Submit Interest
+              </button>
+
+            </form>
+
+            <p class="legal-disclaimer" style="margin-top:var(--sp-5);">
+              By submitting, you agree that your information may be used to contact
+              you about Print Club. We will never share or sell your data. See our
+              <a href="#privacy">data policy</a> for details.
+            </p>
+
+          </div><!-- /form column -->
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <main class="view" data-view="cv" id="cv" hidden>
+
+    <!-- ============================================================
+         PAGE HERO
+         ============================================================ -->
+    <div class="page-hero container">
+      <p class="page-hero__label reveal">Rebecca Carter</p>
+      <h1 class="reveal reveal-delay-1">CV</h1>
+      <p class="page-hero__lead reveal reveal-delay-2">
+        Curriculum vitae, updated 2026.
+      </p>
+    </div>
+
+    <!-- UPDATE PENDING: Rebecca supplying artwork-specific CV content -->
+
+    <!-- ============================================================
+         BIOGRAPHY
+         ============================================================ -->
+    <section class="section" aria-label="Biography">
+      <div class="container" style="max-width: 760px;">
+        <!-- Same text as the home page bio: both read aboutBlurb in
+             data/siteText.json, so one CMS edit updates both. -->
+        <p class="reveal" id="cvBio">Rebecca Carter graduated with honors, Summa Cum Laude, from York College of Pennsylvania earning a Bachelor of Arts Degree with a major in Fine Art. She has earned minors in Art History, Photography, Visual Communication, and Speech Communication. Her membership in the honor societies of Phi Theta Kappa and Delta Alpha Pi afforded her an opportunity to receive competitive awards such as the All-Maryland Academic Scholarship, as well as the Coca Cola Gold Scholar. In addition to this, she was inducted into the Alpha Chi National Honor Society. Three of her mixed media pieces were selected into the distinguished Emerging Visions: Undergraduate Juried Show in 2019 at Creative York, York, PA. This series was awarded Best in Show in that exhibition. Additionally, she had her work featured on the cover of The York Review (Vol. 26, 2020) and one of her paintings was selected to hang as a banner design in the WeCo District of downtown York, PA. Additionally, in 2022 she was selected for a residency in Barcelona, Spain, where she was asked to photograph a Vans Off the Wall Sponsored Event. In recent years, Rebecca had a group show in 2024 at The Art Lab at Creative York in York, PA, A Year in the Making, and a solo show at The Grotto in York, PA in 2025, The Imperfect Frame – Unfocused. Her most recent endeavor was a group show at Hancock Solar Gallery in Baltimore, MD, Small Wonders, 2026.</p>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         CV — layout: sticky sidebar + content
+         All entries are rendered from CV_DATA in the <script> below.
+         To update the CV, edit the arrays inside CV_DATA.
+         ============================================================ -->
+    <section class="section" aria-label="Curriculum Vitae">
+      <div class="container">
+        <div class="cv-layout">
+
+          <!-- Sidebar nav — links scroll to section IDs -->
+          <aside class="cv-sidebar" aria-label="CV sections">
+            <a href="#cv-education">Education</a>
+            <a href="#cv-solo">Solo Exhibitions</a>
+            <a href="#cv-group">Group Exhibitions</a>
+            <a href="#cv-awards">Awards &amp; Honors</a>
+            <a href="#cv-press">Publications</a>
+            <a href="#cv-collections">Related Experience</a>
+          </aside>
+
+          <!-- Content — sections populated by JS -->
+          <div class="cv-content">
+
+            <div class="cv-section" id="cv-education">
+              <h2>Education</h2>
+              <div id="entries-education">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+
+            <div class="cv-section" id="cv-solo">
+              <h2>Solo Exhibitions</h2>
+              <div id="entries-solo">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+
+            <div class="cv-section" id="cv-group">
+              <h2>Group Exhibitions</h2>
+              <div id="entries-group">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+
+            <div class="cv-section" id="cv-awards">
+              <h2>Awards &amp; Honors</h2>
+              <div id="entries-awards">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+
+            <div class="cv-section" id="cv-press">
+              <h2>Publications</h2>
+              <div id="entries-press">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+
+            <div class="cv-section" id="cv-collections">
+              <h2>Related Experience</h2>
+              <div id="entries-collections">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+
+          </div><!-- /cv-content -->
+
+        </div><!-- /cv-layout -->
+      </div>
+    </section>
+
+    <!-- /UPDATE PENDING -->
+  </main>
+
+  <main class="view policy" data-view="policies" id="policies" hidden>
+    <div class="container">
+      <h1>Policies</h1>
+      <p class="sample-note">Draft of December 28, 2026, for Rebecca to review before launch.</p>
+      <nav aria-label="Policies on this page"><a href="#privacy">Privacy</a><a href="#cookies">Cookies</a><a href="#terms">Terms</a><a href="#refunds">Purchases and refunds</a><a href="#accessibility">Accessibility</a></nav>
+
+      <section id="privacy">
+        <h2>Privacy</h2>
+        <p>This site is run by Rebecca Carter, an artist based in Maryland. Questions about your information go to <a href="mailto:visualartrc@gmail.com">visualartrc@gmail.com</a>.</p>
+        <h3>What is collected</h3>
+        <p>Only what you type into a form or send by email: your name and email address, and any details you add, such as your Instagram handle, a description of your practice, or what you would like in a commission.</p>
+        <h3>How it is used</h3>
+        <ul><li>Commission and purchase inquiries are used to reply to you and carry out the work.</li><li>Print Club interest forms are used to follow up about an interview.</li><li>Show sign-ups are used to email you about shows and new work, until you unsubscribe.</li></ul>
+        <h3>Who sees it</h3>
+        <p>Rebecca and the people who help her run this site. Your information is never sold. Services that host the site, deliver its forms or send its email handle information only to provide that service.</p>
+        <h3>Your choices</h3>
+        <p>Email <a href="mailto:visualartrc@gmail.com">visualartrc@gmail.com</a> to see, correct or delete your information, or to stop receiving updates. This site is not directed at children under 13.</p>
+      </section>
+
+      <section id="cookies">
+        <h2>Cookies</h2>
+        <p>This site sets no cookies and uses no analytics, advertising trackers or embedded social media. Links to Instagram open Instagram’s own site, where its policies apply. If that changes, this page will be updated first, and you will be asked for consent where it is required.</p>
+      </section>
+
+      <section id="terms">
+        <h2>Terms</h2>
+        <h3>Artwork and images</h3>
+        <p>All artwork, photographs and writing on this site are © Rebecca Carter unless noted, and may not be copied, printed, sold or used to train AI systems without written permission. Buying a piece gives you the object itself. Copyright stays with the artist unless a signed agreement says otherwise.</p>
+        <h3>Inquiries</h3>
+        <p>Sending an inquiry is not an order. Pieces may sell or change price before a purchase is confirmed in writing. Colors can look different from one screen to another.</p>
+        <h3>Commissions</h3>
+        <p>Price, deposit, size and timing are agreed in writing before work begins.</p>
+        <h3>Interviews</h3>
+        <p>Print Club guests speak for themselves. Quotes link to the video they come from.</p>
+      </section>
+
+      <section id="refunds">
+        <h2>Purchases and refunds</h2>
+        <p>Online checkout is not open yet. For now, purchases are arranged with Rebecca by email. Shipping cost, delivery time and refund terms will be given to you in writing before you pay.</p>
+        <p>If a piece arrives damaged, email <a href="mailto:visualartrc@gmail.com">visualartrc@gmail.com</a> with photographs as soon as you can.</p>
+      </section>
+
+      <section id="accessibility">
+        <h2>Accessibility</h2>
+        <p>This site should work for everyone. It can be used with a keyboard, pictures have written descriptions, and motion is turned off for visitors whose device asks for less of it. In the scrapbook, the left and right arrow keys turn the pages.</p>
+        <p>If something gets in your way, email <a href="mailto:visualartrc@gmail.com">visualartrc@gmail.com</a> and say what happened. Rebecca will help you get what you need.</p>
+      </section>
+    </div>
+  </main>
+
+
+<!-- ============================================================
+       LIGHTBOX — vanilla JS, no libraries
+       ============================================================ -->
+  <div
+    class="lightbox"
+    id="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Image viewer"
+    hidden>
+
+    <!-- Top bar -->
+    <div class="lightbox__topbar">
+      <span class="lightbox__tab-label" id="lbTabLabel"></span>
+      <span class="lightbox__counter" id="lbCounter" aria-live="polite"></span>
+      <button class="lightbox__close" id="lbClose" aria-label="Close image viewer">
+        &times;
+      </button>
+    </div>
+
+    <!-- Stage: image + prev/next arrows -->
+    <div class="lightbox__stage">
+      <div class="lightbox__figure" id="lbFigure" aria-live="polite" aria-atomic="true">
+        <!-- Populated by JS -->
+      </div>
+      <button class="lightbox__arrow lightbox__arrow--prev" id="lbPrev"
+              aria-label="Previous image">&#8592;</button>
+      <button class="lightbox__arrow lightbox__arrow--next" id="lbNext"
+              aria-label="Next image">&#8594;</button>
+    </div>
+
+    <!-- Info panel -->
+    <div class="lightbox__info">
+      <div class="lightbox__info-main">
+        <p class="lightbox__info-title" id="lbTitle"></p>
+        <p class="lightbox__info-details" id="lbDetails"></p>
+      </div>
+      <div style="display:flex; flex-direction:column; align-items:flex-end; gap:var(--sp-2);">
+        <span id="lbPrice"></span>
+        <span class="lightbox__kbd-hint">← → to navigate &nbsp;·&nbsp; Esc to close</span>
+      </div>
+    </div>
+
+  </div><!-- /lightbox -->
+
   <div id="site-footer"></div>
 
   <script src="js/main.js"></script>
-
-  <script>
-  (async function () {
-    'use strict';
-
-    /* Hero tagline, subtitle, about blurb + artist statement: same data/siteText.json file the
-       footer (js/main.js) reads its availability sentence from. */
-    try {
-      var textRes  = await fetch('data/siteText.json');
-      var siteText = await textRes.json();
-
-      var heroTagline = document.getElementById('heroTagline');
-      if (heroTagline && siteText.heroTagline) heroTagline.textContent = siteText.heroTagline;
-
-      var heroSubtitle = document.getElementById('heroSubtitle');
-      if (heroSubtitle && siteText.heroSubtitle) heroSubtitle.textContent = siteText.heroSubtitle;
-
-      var aboutBlurb = document.getElementById('aboutBlurb');
-      if (aboutBlurb && siteText.aboutBlurb) aboutBlurb.textContent = siteText.aboutBlurb;
-
-      var aboutTheWork = document.getElementById('aboutTheWork');
-      if (aboutTheWork && siteText.aboutTheWork) aboutTheWork.textContent = siteText.aboutTheWork;
-    } catch (err) {
-      /* Keep the hardcoded fallback text already in the markup */
-    }
-
-    /* Same data/shows.json file that pages/shows.html renders from,
-       this just checks whether any upcoming show exists. */
-    var showsData = [];
-    try {
-      var res  = await fetch('data/shows.json');
-      var json = await res.json();
-      showsData = json.shows || [];
-    } catch (err) {
-      showsData = [];
-    }
-
-    var upcomingShows = showsData.filter(function (s) { return s.status === 'upcoming'; });
-
-    var content        = document.getElementById('upcomingShowContent');
-    var fallback       = document.getElementById('noUpcomingShowsFallback');
-    var dateBlock      = document.querySelector('#upcomingShowSection .show-callout__date-block');
-
-    if (upcomingShows.length === 0 && content && fallback) {
-      content.style.display  = 'none';
-      fallback.style.display = 'block';
-      if (dateBlock) dateBlock.style.display = 'none';
-    }
-  })();
-  </script>
-
+  <script src="data/paymentLinks.js"></script>
+  <script src="js/book.js"></script>
+  <script src="js/stickers.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/works.js"></script>
+  <script src="js/shop.js"></script>
+  <script src="js/shows.js"></script>
+  <script src="js/print-club.js"></script>
+  <script src="js/cv.js"></script>
 </body>
 </html>

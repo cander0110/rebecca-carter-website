@@ -5,11 +5,11 @@
 /* ---------- Config ---------- */
 
 const NAV_LINKS = [
-  { href: 'portfolio.html',                   label: 'Works'       },
-  { href: 'shop.html',                        label: 'Shop'        },
-  { href: 'shows.html',                       label: 'Shows'       },
-  { href: 'print-club.html',                  label: 'Print Club'  },
-  { href: 'cv.html',                          label: 'CV'          },
+  { href: '#works',                   label: 'Works'       },
+  { href: '#shop',                        label: 'Shop'        },
+  { href: '#shows',                       label: 'Shows'       },
+  { href: '#print-club',                  label: 'Print Club'  },
+  { href: '#cv',                          label: 'CV'          },
   { href: 'mailto:visualartrc@gmail.com',      label: 'Contact', absolute: true },
 ];
 
@@ -18,42 +18,93 @@ const NAV_LINKS = [
    blurb, footer availability sentence) read from here. */
 let SITE_TEXT = {};
 
-/* Resolve whether we're at root or in /pages/ */
-function isInPages() {
-  return window.location.pathname.includes('/pages/');
+/* ---------- Pages ----------
+   Every page is a <main class="view"> in index.html. The address picks one:
+   #shop opens Shop, and #legal opens the page that contains id="legal". */
+
+function showView() {
+  let id = location.hash.slice(1) || 'home';
+  if (id === 'paintings' || id === 'photography') id = 'works';
+  const target = document.getElementById(id);
+  const view   = (target && target.closest('.view')) || document.getElementById('home');
+
+  document.querySelectorAll('.view').forEach(v => { v.hidden = v !== view; });
+  document.querySelectorAll('.nav-link').forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + view.id);
+  });
+
+  // Name the page in the browser tab
+  const heading = view.id === 'home' ? '' : view.querySelector('h1').textContent.trim() + ' | ';
+  document.title = heading + 'Rebecca Carter, Artist';
+
+  const links = document.getElementById('navLinks');
+  if (links) links.classList.remove('is-open');
+  const toggle = document.getElementById('navToggle');
+  if (toggle) toggle.setAttribute('aria-expanded', 'false');
+  document.body.style.overflow = '';
+
+  // A link to a scrapbook page turns the book to it
+  if (target && target.matches('.page') && window.turnTo) {
+    window.turnTo(id);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  } else if (target && target !== view && view.contains(target)) target.scrollIntoView({ behavior: 'instant' });
+  else window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
-function rootPrefix() {
-  return isInPages() ? '../' : './';
+window.addEventListener('hashchange', showView);
+
+/* "Skip to the page" moves keyboard focus past the menu */
+document.getElementById('skip').addEventListener('click', (e) => {
+  e.preventDefault();
+  const view = document.querySelector('.view:not([hidden])');
+  view.tabIndex = -1;
+  view.focus();
+});
+
+
+/* A show counts as upcoming until its start date has passed */
+function isUpcoming(show) {
+  const d = new Date();
+  const today = [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
+  return show.status === 'upcoming' && show.startDate >= today;
 }
 
-/* Current filename (e.g. "portfolio.html") */
-function currentFile() {
-  const parts = window.location.pathname.split('/');
-  return parts[parts.length - 1] || 'index.html';
+
+/* ---------- Forms ----------
+   No form service is connected yet, so each form says so and gives the email. */
+
+function initForms() {
+  document.querySelectorAll('form.form').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      let msg = form.querySelector('.form-status');
+      if (!msg) {
+        msg = document.createElement('p');
+        msg.className = 'form-status';
+        msg.setAttribute('role', 'status');
+        form.appendChild(msg);
+      }
+      msg.innerHTML = 'This form isn’t connected yet, so nothing was sent. Please email <a href="mailto:visualartrc@gmail.com">visualartrc@gmail.com</a>.';
+    });
+  });
 }
 
 
 /* ---------- Nav ---------- */
 
 function buildNav() {
-  const root  = rootPrefix();
-  const file  = currentFile();
-
-  const linksHtml = NAV_LINKS.map(({ href, label, absolute }) => {
-    const isActive = file === href ? ' active' : '';
-    // absolute links (mailto:, external) are used as-is; page links get pages/ prepended from root
-    const resolvedHref = absolute ? href : (isInPages() ? href : `pages/${href}`);
-    return `<a href="${resolvedHref}" class="nav-link${isActive}">${label}</a>`;
+  const linksHtml = NAV_LINKS.map(({ href, label }) => {
+    return `<a href="${href}" class="nav-link">${label}</a>`;
   }).join('');
 
   return `
 <nav class="site-nav" aria-label="Main navigation">
   <div class="container">
     <div class="nav-logo">
-      <a href="${root}index.html">Rebecca Carter</a>
+      <a href="#home">Rebecca Carter</a>
     </div>
-    <div class="nav-links" id="navLinks" role="list">
+    <div class="nav-links" id="navLinks">
       ${linksHtml}
     </div>
     <button class="nav-toggle" id="navToggle"
@@ -69,11 +120,9 @@ function buildNav() {
 
 function buildFooter() {
   const year = new Date().getFullYear();
-  const root = rootPrefix();
 
-  const navLinks = NAV_LINKS.map(({ href, label, absolute }) => {
-    const resolvedHref = absolute ? href : (isInPages() ? href : `pages/${href}`);
-    return `<a href="${resolvedHref}">${label}</a>`;
+  const navLinks = NAV_LINKS.map(({ href, label }) => {
+    return `<a href="${href}">${label}</a>`;
   }).join('');
 
   return `
@@ -83,7 +132,7 @@ function buildFooter() {
       <div class="footer-grid">
 
         <div class="footer-brand">
-          <a class="footer-brand__logo" href="${root}index.html">Rebecca Carter</a>
+          <a class="footer-brand__logo" href="#home">Rebecca Carter</a>
           <p>Painting, photography, and mixed media.<br/>Based in Maryland.</p>
           <p>${SITE_TEXT.footerAvailability || 'Original work and commissions are available.'}</p>
         </div>
@@ -96,9 +145,12 @@ function buildFooter() {
         </div>
 
         <div class="footer-col">
-          <p class="footer-col__heading">Explore</p>
+          <p class="footer-col__heading">Policies</p>
           <div class="footer-col__links">
-            <span>For press and exhibition enquiries,<br/>please email directly.</span>
+            <a href="#privacy">Privacy and cookies</a>
+            <a href="#terms">Terms</a>
+            <a href="#refunds">Purchases and refunds</a>
+            <a href="#accessibility">Accessibility</a>
           </div>
         </div>
 
@@ -108,15 +160,7 @@ function buildFooter() {
             <a href="https://www.instagram.com/r.c.artist/" target="_blank" rel="noopener noreferrer">
               Instagram
             </a>
-            <a href="#" target="_blank" rel="noopener noreferrer">
-              <!-- SWAP: Facebook URL -->
-              Facebook
-            </a>
-            <a href="#" target="_blank" rel="noopener noreferrer">
-              <!-- SWAP: TikTok URL -->
-              TikTok
-            </a>
-            <a href="${root}pages/print-club.html">
+            <a href="#print-club">
               Print Club
             </a>
             <a href="mailto:visualartrc@gmail.com">
@@ -215,7 +259,10 @@ function initReveal() {
     }
   );
 
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  const watch = () => document.querySelectorAll('.reveal:not(.is-visible)').forEach(el => observer.observe(el));
+  watch();
+  // Cards drawn later from the data files need watching too
+  new MutationObserver(watch).observe(document.body, { childList: true, subtree: true });
 }
 
 
@@ -242,31 +289,6 @@ function initPortfolioFilter() {
 }
 
 
-/* ---------- Print Club form ---------- */
-
-function initPrintClubForm() {
-  const form = document.getElementById('printClubForm');
-  if (!form) return;
-
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const data = Object.fromEntries(new FormData(form));
-    // TODO: replace with fetch() to your mailing list provider
-    // e.g. Mailchimp, ConvertKit, or a serverless function
-    console.log('Print Club signup:', data);
-    form.innerHTML = `
-      <p style="font-family: 'Cormorant Garamond', serif;
-                font-style: italic;
-                font-size: 1.5rem;
-                color: var(--ink);
-                line-height: 1.4;">
-        Thank you${data.firstName ? ', ' + data.firstName : ''}.<br/>
-        You&rsquo;re on the list.
-      </p>`;
-  });
-}
-
-
 /* ---------- Nav scroll behaviour (transparent → opaque)
    Watches the video hero section with IntersectionObserver.
    Adds .is-scrolled to .site-nav once the hero leaves the viewport.
@@ -274,7 +296,6 @@ function initPrintClubForm() {
    ---------------------------------------------------------- */
 
 function initNavScroll() {
-  if (!document.body.classList.contains('nav-transparent')) return;
   const nav  = document.querySelector('.site-nav');
   const hero = document.querySelector('.hero--video');
   if (!nav || !hero) return;
@@ -301,17 +322,18 @@ function initLazyImages() {
 
 document.addEventListener('DOMContentLoaded', async () => {
   try {
-    const res = await fetch(rootPrefix() + 'data/siteText.json');
+    const res = await fetch('data/siteText.json');
     SITE_TEXT = await res.json();
   } catch (err) {
     SITE_TEXT = {};
   }
 
   injectShell();         // Nav + footer must come first
+  showView();            // Open the page named in the address
   initNavToggle();
   initNavScroll();       // Transparent → opaque on hero scroll (home page)
   initReveal();
   initPortfolioFilter();
-  initPrintClubForm();
+  initForms();
   initLazyImages();
 });

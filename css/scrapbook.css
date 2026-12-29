@@ -1,0 +1,176 @@
+/* Scrapbook: fonts, the flip book, and pasted prints */
+@font-face { font-family: 'Young Serif'; src: url(../fonts/young-serif.woff2); font-display: swap; }
+@font-face { font-family: 'Figtree'; src: url(../fonts/figtree.woff2); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: 'Nanum Pen'; src: url(../fonts/nanum-pen.woff2); font-display: swap; }
+
+h1, h2, h3, .font-display { font-weight: 400 !important; font-style: normal !important; letter-spacing: 0; }
+:focus-visible { outline: 3px solid #1a4fa3; outline-offset: 3px; }
+.desk :focus-visible { outline-color: #ffb21a; }
+.hand { font: 400 1.75rem/1.1 'Nanum Pen', cursive; }
+
+/* The desk the book sits on */
+.desk { background: #0f5a4e; color: #fff; padding: 14px 16px 22px; overflow: clip;
+  --h: clamp(520px, calc(100svh - var(--nav-height) - 206px), 780px); --w: calc(var(--h) * .8); }
+.tabs { display: flex; justify-content: center; gap: 6px; max-width: 1240px; margin: 0 auto 12px; flex-wrap: wrap; }
+.tabs a { padding: 10px 14px; min-height: 44px; border-radius: 4px; color: #0c3b34; font-weight: 600; background: #edf6f1; }
+.tabs .t1 { background: #9fc6ff; } .tabs .t2 { background: #ff8a70; } .tabs .t3 { background: #ffc23d; } .tabs .t4 { background: #bfe6d6; }
+.tabs a[aria-current] { box-shadow: 0 0 0 3px #0f5a4e, 0 0 0 6px #fff; }
+
+.tabs small { font-size: .875rem; font-weight: 500; }
+
+/* Pages are moved by js/book.js, which sets the transform, stacking and shade of each one */
+.book { position: relative; width: calc(var(--w) * 2); height: var(--h); margin: 0 auto; perspective: 2400px; touch-action: pan-y;
+  transition: transform .7s cubic-bezier(.4, .1, .2, 1); cursor: grab; user-select: none; -webkit-user-select: none; }
+.book.held { cursor: grabbing; }
+.book.shut { transform: translateX(-25%); } .book.done { transform: translateX(25%); }
+.book::before, .book::after { content: ''; position: absolute; top: 5px; bottom: 5px; background: repeating-linear-gradient(90deg, #fff 0 1px, #a9c4ba 1px 2.5px); }
+.book::before { right: 100%; width: var(--left, 0px); } .book::after { left: 100%; width: var(--right, 0px); }
+.book.shut::before, .book.done::after { display: none; }
+.book.shut::after { left: 100%; } 
+.page { position: absolute; top: 0; width: 50%; height: 100%; padding: 6.5% 8%; overflow: hidden auto; scrollbar-width: none;
+  display: flex; flex-direction: column; justify-content: safe center; gap: 14px; line-height: 1.5;
+  background-color: #fbfefc; color: #0c3b34; backface-visibility: hidden; -webkit-backface-visibility: hidden; visibility: hidden;
+  background-image: repeating-linear-gradient(93deg, rgba(12,59,52,.022) 0 1px, transparent 1px 5px), repeating-linear-gradient(2deg, rgba(12,59,52,.02) 0 1px, transparent 1px 7px); }
+.page.seen { visibility: visible; }
+.page::after { content: ''; position: absolute; inset: 0; z-index: 5; background: #06231e; opacity: var(--shade, 0); pointer-events: none; }
+.page:nth-child(odd) { left: 50%; transform-origin: left center; border-radius: 0 8px 8px 0; box-shadow: inset 26px 0 26px -22px rgba(0,0,0,.35); }
+.page:nth-child(even) { left: 0; transform-origin: right center; border-radius: 8px 0 0 8px; box-shadow: inset -26px 0 26px -22px rgba(0,0,0,.35); }
+
+/* The two shows: blue for Small Wonders, coral for 28 Years */
+.sw { background-color: #e3eeff; } .swo, .swc { background-color: #9fc6ff; }
+.yr { background-color: #ffeae4; } .yro, .yrc { background-color: #ff8a70; }
+.sw, .yr { padding-top: 58px; }
+.page .run { position: absolute; inset: 0 0 auto; padding: 9px 20px; font: 600 .9375rem/1.3 Figtree, sans-serif; display: flex; justify-content: space-between; }
+.sw .run { background: #9fc6ff; } .yr .run { background: #ff8a70; } .run b { font-weight: 600; }
+.flag { align-self: flex-start; display: inline-block; padding: 5px 11px; border-radius: 3px; background: #0c3b34; color: #fff; font: 600 .9375rem/1.3 Figtree, sans-serif; }
+.show-callout .flag { background: #ff8a70; color: #0c3b34; margin-bottom: 12px; }
+.open h2 { font-size: 2.6rem; }
+.page a.pick:not(.btn) { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: 32% 1fr; gap: 16px; align-items: center; padding: 14px; border-radius: 4px; text-decoration: none; color: #0c3b34; line-height: 1.4; max-height: 210px; }
+.pick img, .pick .strip { width: 100%; height: 100%; max-height: 150px; object-fit: cover; margin: 0; border: 6px solid #fff; background-size: auto 130%; }
+.pick strong { display: block; font: 400 1.5rem/1.1 'Young Serif', serif; margin: 9px 0 5px; }
+.pick:hover strong { text-decoration: underline; }
+.mini { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; } .mini img { width: 100%; aspect-ratio: 1; object-fit: cover; border: 3px solid #fff; display: block; } .mini a:hover img { transform: scale(1.12) rotate(-2deg); }
+.sw .print.one { width: 90%; } .sw .print.has { width: 82%; align-self: flex-start; } .sw .print.b { width: 44%; margin: -30% -3% 0 0; } .spec { text-align: center; }
+.go-page { background-color: #bfe6d6; }
+
+.page .print { cursor: zoom-in; transition: translate .2s, box-shadow .2s; } .page .bleed { cursor: inherit; }
+@media (hover: hover) { .page .print:not(.bleed):hover { translate: 0 -4px; box-shadow: 0 9px 18px rgba(12,59,52,.4); } }
+.lift { border: 0; padding: 14px 14px 18px; background: #fff; max-width: min(92vw, 780px); margin: auto; text-align: center; color: #0c3b34; }
+.lift::backdrop { background: rgba(6,35,30,.82); }
+.lift img { display: block; max-width: 100%; max-height: 72svh; margin: 0 auto; } .lift .hand { font-size: 2rem; margin: 12px 0; color: inherit; max-width: none; }
+.lift button { min-height: 44px; padding: 8px 18px; border: 2px solid #0c3b34; border-radius: 4px; background: #fff; color: #0c3b34; font: 600 1rem Figtree, sans-serif; cursor: pointer; }
+.lift[open] { animation: pick .25s ease-out; } @keyframes pick { from { transform: scale(.8) rotate(-3deg); opacity: 0; } }
+
+/* The strip under the book flicks through the pages. Its colors are the chapters. */
+.riffle { display: flex; align-items: center; gap: 12px; width: min(100%, 620px); margin: 16px auto 0; }
+.riffle button { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: #fff; font: 400 2rem/1 Figtree, sans-serif; cursor: pointer; } .riffle button:hover { background: #1f7263; } .riffle button:disabled { opacity: .35; }
+.riffle input { flex: 1; min-width: 0; height: 44px; margin: 0; appearance: none; -webkit-appearance: none; background: linear-gradient(90deg, #edf6f1 6%, #9fc6ff 6% 58%, #ff8a70 58% 90%, #ffc23d 90% 94%, #bfe6d6 94%) center / 100% 12px no-repeat; cursor: grab; }
+.riffle input::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 34px; border-radius: 3px; background: #fff; border: 3px solid #0c3b34; }
+.riffle input::-moz-range-thumb { width: 14px; height: 28px; border-radius: 3px; background: #fff; border: 3px solid #0c3b34; }
+.desk .how { margin: 2px auto 0; max-width: none; text-align: center; color: #fff; } #bookAt { display: block; min-height: 1.6em; font-weight: 600; }
+
+/* Below the book */
+.now-on { background: #9fc6ff; color: #0c3b34; padding: 56px 0; } .now-on .container { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 40px; align-items: center; }
+.now-on img { width: 100%; border: 9px solid #fff; transform: rotate(-2deg); box-shadow: 0 2px 7px rgba(12,59,52,.35); } .now-on h2 { margin: 12px 0 8px; } .now-on p { color: inherit; margin-bottom: 18px; }
+.upcoming-show-card__image img { width: 100%; height: 100%; object-fit: cover; } .flag.soon { background: #ff8a70; color: #0c3b34; }
+.upcoming-show-card + .upcoming-show-card { margin-top: 28px; }
+
+.page h2 { font: 400 2.1rem/1.08 'Young Serif', serif; color: inherit; margin: 0; text-wrap: balance; }
+.page p { margin: 0; max-width: none; color: inherit; } .page .big { font-size: 1.12rem; }
+.page a:not(.btn) { text-decoration: underline; text-underline-offset: 3px; }
+.page .hand { font-size: 1.9rem; }
+.p-yellow { background-color: #ffc23d; } .p-red { background-color: #ff8a70; } .p-blue { background-color: #9fc6ff; }
+.page dl { display: grid; grid-template-columns: 84px 1fr; gap: 10px 12px; margin: 0; } .page dt { font-weight: 700; } .page dd { margin: 0; }
+
+.strip { flex: none; height: 76px; margin-inline: -11%; background: url(../assets/art/years-strip.jpg) 0 40% / auto 150%; border-block: 5px solid #fff; }
+.strip.s2 { background-position: 55% 40%; } .strip.s3 { background-position: 100% 40%; }
+.upcoming-show-card__image .strip { height: 100%; min-height: 220px; margin: 0; background-size: auto 130%; }
+
+.ypage .strip { height: 58px; }
+
+/* Pasted prints */
+.print { position: relative; margin: 0; padding: 9px 9px 0; background: #fff; box-shadow: 0 2px 7px rgba(12,59,52,.35); align-self: center; width: 78%; transform: rotate(-1.6deg); }
+.print img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; } .print::after { content: ''; display: block; height: 9px; }
+.print figcaption { font: 400 1.5rem/1 'Nanum Pen', cursive; padding: 8px 4px 0; text-align: center; color: #0c3b34; }
+.print.tape::before { content: ''; position: absolute; z-index: 1; top: -13px; left: 50%; width: 104px; height: 27px; margin-left: -52px; transform: rotate(-3deg); background: rgba(255,178,26,.78); }
+.print.stitch { outline: 2px dashed #c4240d; outline-offset: -6px; }
+.print.solo { width: 92%; } .print.a { width: 84%; align-self: flex-start; margin-left: -3%; }
+.print.b { width: 54%; align-self: flex-end; margin: -27% -4% 0 0; transform: rotate(3deg); z-index: 1; }
+.print.low { width: 36%; transform: rotate(2.5deg); margin-top: 8px; }
+.trio { gap: 0; } .trio .print { width: 57%; align-self: flex-start; }
+.trio .print:nth-child(2) { align-self: flex-end; transform: rotate(2.4deg); margin-top: -31%; }
+.trio .print:nth-child(3) { width: 57%; align-self: flex-start; margin-left: 5%; transform: rotate(1.2deg); margin-top: -26%; }
+.artwork-card .print, .about-image .print { width: 100%; }
+.artwork-card:nth-child(2) .print { transform: rotate(1.4deg); }
+.about-image, .artwork-card { overflow: visible; background: none; } .about-image { aspect-ratio: auto; }
+
+/* Covers */
+.page.cover { padding: 0; background: #0c3b34; justify-content: center; align-items: center; overflow: hidden; }
+.print.bleed { position: absolute; inset: 0; width: 100%; height: 100%; align-self: stretch; padding: 0; transform: none; box-shadow: none; } .print.bleed img { height: 100%; aspect-ratio: auto; } .print.bleed::after { display: none; }
+.cover .label { position: relative; width: 78%; padding: 26px 20px; text-align: center; background: #fff; transform: rotate(-1.5deg); outline: 2px dashed #c4240d; outline-offset: -9px; box-shadow: 0 3px 10px rgba(0,0,0,.4); }
+.cover .cover-name { font: 400 clamp(2rem, 4.6svh, 2.75rem)/1.05 'Young Serif', serif; color: #0c3b34; margin: 0 0 8px; } .cover .label p:not(.cover-name) { font: 400 1.9rem/1 'Nanum Pen', cursive; }
+.cover .label .hand + p:not(.cover-name) { margin-top: 12px; font: 600 1rem/1.4 Figtree, sans-serif; }
+.cover .turn { position: absolute; right: 14px; bottom: 14px; padding: 6px 12px; background: #ffb21a; color: #0c3b34; }
+
+/* The 28 years */
+.page .years { margin: 0; padding: 0; list-style: none; display: grid; gap: 0; }
+.years li { display: grid; grid-template-columns: 5.6em 1fr; gap: 10px; align-items: baseline; padding: 7px 0; border-bottom: 2px dashed rgba(196,36,13,.45); }
+.years li:last-child { border: 0; } .years b { font: 400 1.05rem/1.2 'Young Serif', serif; color: #c4240d; } .years span { font: 400 1.6rem/1 'Nanum Pen', cursive; }
+.choose { display: grid; gap: 10px; }
+.choose button { min-height: 48px; padding: 10px 18px; border: 2px solid #0c3b34; border-radius: 4px; background: #fff; color: #0c3b34; font: 600 1rem/1.2 Figtree, sans-serif; cursor: pointer; }
+.choose button[aria-pressed=true] { background: #0c3b34; color: #fff; }
+.go { display: grid; gap: 12px; font: 400 1.35rem/1.2 'Young Serif', serif; }
+
+
+.show-callout .hand { color: #ffb21a; font-size: 2rem; }
+
+/* One page at a time on phones and narrow windows */
+@media (max-width: 899px) {
+  .desk { --w: min(calc(100vw - 32px), 460px); --h: max(calc(var(--w) * 1.5), 510px); }
+  .book { width: var(--w); } .book.shut, .book.done { transform: none; }
+  .page:nth-child(n) { width: 100%; left: 0; transform-origin: left center; border-radius: 0 8px 8px 0; box-shadow: inset 22px 0 22px -20px rgba(0,0,0,.35); }
+  .tabs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding: 6px; margin: -6px -6px 8px; } .tabs a { flex: none; }
+  .page { line-height: 1.42; gap: 11px; } .page h2 { font-size: 1.7rem; } .page .big { font-size: 1rem; }
+  #the-work p, #rebecca p { font-size: .94rem; line-height: 1.36; } #rebecca .low { width: 28%; margin-top: 4px; }
+  .book::before, .book::after { display: none; } .open h2 { font-size: 2.1rem; }
+  .sw, .yr { padding-top: 50px; } .page a.pick:not(.btn) { padding: 10px; gap: 12px; font-size: .9375rem; } .pick strong { font-size: 1.3rem; }
+  .now-on .container { grid-template-columns: minmax(0, 1fr); gap: 24px; } .now-on img { max-width: 260px; }
+  .strip { height: 58px; } .years li { padding: 7px 0; } .years span { font-size: 1.45rem; }
+}
+
+.nav-logo a, .footer-brand__logo { font-style: normal !important; }
+#rebecca p { line-height: 1.42; }
+#the-work p { line-height: 1.45; }
+@media (max-width: 899px) { #the-work p, #rebecca p { line-height: 1.34; } }
+
+.print.a figcaption { text-align: left; }
+.page-hero__label { color: var(--terra) !important; }
+.page-hero__lead, .portfolio-hero__lead, .shop-page-hero__lead, .pc-page-hero__lead, .interview-card__quote { font-style: normal !important; }
+.painting-product { padding-block: 18px; height: auto; align-items: start; }
+.painting-product__price, .painting-card__price { font: 600 1rem/1.4 Figtree, sans-serif !important; }
+
+@media (min-width: 900px) {
+  .pick strong { font-size: 1.35rem; margin: 6px 0 3px; } #contents { padding: 5% 7%; }
+  #invitation { gap: 9px; padding-block: 4%; } #invitation h2 { font-size: 2.2rem; } #invitation .strip { height: 60px; } #invitation dl { gap: 7px 12px; line-height: 1.4; }
+  #the-work, .ypage { padding-bottom: 14px; gap: 9px; } #the-work p { line-height: 1.4; } .ypage .strip { height: 42px; } .years li { padding: 6px 0; } .years span { font-size: 1.5rem; }
+  #rebecca .low { width: 28%; } #rebecca { gap: 11px; padding-block: 4%; }
+}
+@media (max-width: 899px) { .ypage .strip { height: 44px; } .page .years { margin-top: -4px; } }
+@media (min-width: 900px) { .page.yr { line-height: 1.4; padding-bottom: 14px; gap: 10px; } #about-the-show .strip { height: 60px; } .choose button { min-height: 44px; padding-block: 8px; } }
+
+/* Stickers that trail the mouse, see js/stickers.js */
+.stickers { position: fixed; inset: 0; z-index: 900; overflow: hidden; pointer-events: none; }
+.stickers img { position: absolute; left: 0; top: 0; width: 84px; height: 84px; object-fit: contain; opacity: 0; filter: drop-shadow(0 2px 3px rgba(6,35,30,.35)); }
+
+/* Accessibility and policies */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; left: 12px; top: -80px; z-index: 1000; padding: 12px 18px; background: #ffb21a; color: #0c3b34; font-weight: 600; border-radius: 4px; } .skip:focus { top: 12px; }
+.site-footer :focus-visible, .site-nav :focus-visible, .show-callout :focus-visible { outline-color: #ffb21a; }
+.footer-col__heading, .footer-bottom span { color: #b9d6cc !important; }
+.show-callout__year, .show-callout__month { color: #fff !important; opacity: 1; }
+.video-embed .placeholder span { color: #e3f1ec !important; opacity: 1; }
+.interview-card .avatar-circle { background-color: #1a4fa3 !important; color: #fff; }
+.policy .container { max-width: 760px; padding-block: 56px 72px; }
+.policy nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 8px; } .policy nav a { padding: 10px 14px; border-radius: 4px; background: #d3e8df; font-weight: 600; }
+.policy section { padding-top: 34px; scroll-margin-top: 72px; } .policy h2 { font-size: 1.9rem; margin-bottom: 10px; } .policy h3 { font-size: 1.15rem; margin: 20px 0 4px; }
+.policy p { margin-bottom: 10px; } .policy ul { padding-left: 1.2em; list-style: disc; display: grid; gap: 6px; } .policy section a { text-decoration: underline; }

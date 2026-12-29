@@ -22,7 +22,7 @@ You'll stay logged in on that device until you log out, so you shouldn't need to
    - **Medium**, **Dimensions**, **Year** — whatever's relevant
    - **Price (USD)** — just type it like `$850`. Leave it blank if the piece isn't priced yet.
    - **Photo** — click to upload an image from your computer
-   - **Availability** — `available`, `sold`, or `not-for-sale`
+   - **Availability** — `available`, `ask` (price on request), `sold`, or `not-for-sale`
    - **Show in Shop** — turn this on if you want people to be able to buy it from the Shop page (leave it off if you just want it visible on the Works page for now)
    - **Description** — optional, a sentence or two if you want one
 3. Click **Publish** (top right).
@@ -53,7 +53,7 @@ If it was checked "Show in Shop," you may also want to uncheck that, or just lea
    - **Start Date** — pick the first day on the calendar widget. This is what makes the little date badge on the home page work.
    - **Opening Reception** — optional, e.g. "Friday, June 6, 6:00pm to 9:00pm"
    - **Type** — Solo, Group, or Duo
-   - **Status** — `upcoming` or `past`
+   - **Status** — `current` (open now), `upcoming`, or `past`
    - **Description** — a sentence or two about the show
    - **Photos** — for past shows, you can upload a few images from the show so people can see the work
    - **Shop Link** — optional, only if you want a "shop this show" button
@@ -64,7 +64,7 @@ If there are no upcoming shows listed, the home page automatically shows a "chec
 ## Everything else
 
 - **Photography**: same idea as Paintings, but simpler. Upload a photo, pick which series/category it belongs in, and say whether prints are available.
-- **Shop Products** (prints, magnets, ornaments, earrings, trading cards): add a name, price, photo, and description. If you've set up a Stripe Payment Link for it, paste that in too; otherwise it'll just show a "contact to purchase" button.
+- **Shop Products** (prints, magnets, ornaments): add a name, price, photo, and description. If you've set up a Stripe Payment Link for it, paste that in too; otherwise it'll just show a "contact to purchase" button.
 - **Print Club Episodes**: add the artist's name, a photo if you have one (otherwise it'll just show their initials), and their Instagram link.
 - **Site Text**: three small blocks of text — the line under the hero on the home page, your bio blurb, and the footer's availability sentence. Edit these any time your situation changes.
 

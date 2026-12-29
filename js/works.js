@@ -1,282 +1,3 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Works by Rebecca Carter</title>
-  <meta name="description"
-        content="Works by Rebecca Carter, painter, photographer, and mixed media artist: original watercolors, acrylics, mixed media, and photography." />
-  <link rel="stylesheet" href="../css/styles.css" />
-</head>
-<body>
-
-  <div id="site-nav"></div>
-
-  <main>
-
-    <!-- ============================================================
-         HERO BANNER
-         ============================================================ -->
-    <div class="portfolio-hero container">
-      <p class="portfolio-hero__eyebrow">Rebecca Carter</p>
-      <h1 class="reveal">Works</h1>
-      <p class="portfolio-hero__lead reveal reveal-delay-1">
-        Paintings in watercolor, acrylic, and mixed media, alongside a growing body
-        of photography.
-      </p>
-    </div>
-
-
-    <!-- ============================================================
-         TAB BAR — sticky, switches between Paintings and Photography
-         ============================================================ -->
-    <div class="tab-bar" role="tablist" aria-label="Portfolio views">
-      <div class="container">
-        <div class="tab-bar__inner">
-          <button
-            class="tab-btn is-active"
-            role="tab"
-            aria-selected="true"
-            aria-controls="panel-paintings"
-            data-tab="paintings"
-            id="tab-paintings">
-            Paintings
-          </button>
-          <button
-            class="tab-btn"
-            role="tab"
-            aria-selected="false"
-            aria-controls="panel-photography"
-            data-tab="photography"
-            id="tab-photography">
-            Photography
-          </button>
-        </div>
-      </div>
-    </div>
-
-
-    <!-- ============================================================
-         MAIN CONTENT — panels toggled by tab JS
-         ============================================================ -->
-    <div class="section container">
-
-
-      <!-- ──────────────────────────────────────────────────────────
-           PAINTINGS PANEL
-           ────────────────────────────────────────────────────────── -->
-      <div
-        class="tab-panel is-active"
-        id="panel-paintings"
-        role="tabpanel"
-        aria-labelledby="tab-paintings">
-
-        <!-- Category selector: switches between Originals and the other product categories below -->
-        <div class="filter-row" aria-label="Filter paintings by category" style="margin-bottom:var(--sp-2);">
-          <div class="filter-group" role="group" aria-label="Filter by category">
-            <span class="filter-group__label">Category</span>
-            <button class="filter-btn is-active" data-p-category="originals"  aria-label="Originals">Originals</button>
-            <button class="filter-btn"           data-p-category="prints"    aria-label="Prints">Prints</button>
-            <button class="filter-btn"           data-p-category="magnets"   aria-label="Magnets">Magnets</button>
-            <button class="filter-btn"           data-p-category="ornaments" aria-label="Ornaments">Ornaments</button>
-            <button class="filter-btn"           data-p-category="earrings"  aria-label="Earrings">Earrings</button>
-            <button class="filter-btn"           data-p-category="aceos"     aria-label="ACEOs and Trading Cards">ACEOs / Trading Cards</button>
-          </div>
-        </div>
-
-        <!-- ORIGINALS: the existing filterable gallery of one-of-a-kind paintings -->
-        <div id="categoryPanel-originals" class="category-panel">
-
-        <!-- Filter row: Year × Medium (AND logic) -->
-        <div class="filter-row" aria-label="Filter paintings">
-
-          <div class="filter-group" role="group" aria-label="Filter by year">
-            <span class="filter-group__label" id="p-year-label">Year</span>
-            <button class="filter-btn is-active" data-p-year="all"   aria-label="All years">All</button>
-            <button class="filter-btn"           data-p-year="2024"  aria-label="2024">2024</button>
-            <button class="filter-btn"           data-p-year="2023"  aria-label="2023">2023</button>
-            <button class="filter-btn"           data-p-year="2022"  aria-label="2022">2022</button>
-          </div>
-
-          <div class="filter-group" role="group" aria-label="Filter by medium">
-            <span class="filter-group__label" id="p-medium-label">Medium</span>
-            <button class="filter-btn is-active" data-p-medium="all"        aria-label="All mediums">All</button>
-            <button class="filter-btn"           data-p-medium="watercolor" aria-label="Watercolor">Watercolor</button>
-            <button class="filter-btn"           data-p-medium="acrylic"   aria-label="Acrylic">Acrylic</button>
-            <button class="filter-btn"           data-p-medium="mixed"     aria-label="Mixed media">Mixed</button>
-          </div>
-
-        </div>
-
-        <!-- Results count -->
-        <p class="text-xs text-muted" id="paintingsCount"
-           style="margin-bottom:var(--sp-6);" aria-live="polite"></p>
-
-        <!--
-          Paintings grid: rendered from ../data/paintings.json by the script
-          near the bottom of this page. To add, edit, or remove a painting,
-          update that file only (category: "originals" for this section).
-        -->
-        <div class="artwork-grid artwork-grid--3" id="paintingsGrid" role="list">
-</div><!-- /paintingsGrid -->
-
-        <p class="no-results" id="paintingsNoResults" hidden aria-live="polite">
-          No paintings match the selected filters.
-        </p>
-
-        </div><!-- /categoryPanel-originals -->
-
-        <!-- PRINTS -->
-        <div id="categoryPanel-prints" class="category-panel" style="display:none;">
-          <!-- SWAP: Prints images -->
-          <div class="artwork-grid artwork-grid--3">
-</div>
-        </div>
-
-        <!-- MAGNETS -->
-        <div id="categoryPanel-magnets" class="category-panel" style="display:none;">
-          <!-- SWAP: Magnets images -->
-          <div class="artwork-grid artwork-grid--3">
-</div>
-        </div>
-
-        <!-- ORNAMENTS -->
-        <div id="categoryPanel-ornaments" class="category-panel" style="display:none;">
-          <!-- SWAP: Ornaments images -->
-          <div class="artwork-grid artwork-grid--3">
-</div>
-        </div>
-
-        <!-- EARRINGS -->
-        <div id="categoryPanel-earrings" class="category-panel" style="display:none;">
-          <!-- SWAP: Earrings images -->
-          <div class="artwork-grid artwork-grid--3">
-</div>
-        </div>
-
-        <!-- ACEOS / TRADING CARDS -->
-        <div id="categoryPanel-aceos" class="category-panel" style="display:none;">
-          <!-- SWAP: ACEOs / Trading Cards images -->
-          <div class="artwork-grid artwork-grid--3">
-</div>
-        </div>
-
-      </div><!-- /panel-paintings -->
-
-
-      <!-- ──────────────────────────────────────────────────────────
-           PHOTOGRAPHY PANEL — pure gallery, no filters
-           ────────────────────────────────────────────────────────── -->
-      <div
-        class="tab-panel"
-        id="panel-photography"
-        role="tabpanel"
-        aria-labelledby="tab-photography">
-
-        <!-- Gallery intro -->
-        <p class="reveal" style="margin-bottom:var(--sp-8);color:var(--ink-mid);">
-          A growing archive of photographic work.
-        </p>
-
-        <!-- Count kept for JS compatibility — hidden visually -->
-        <p class="text-xs text-muted" id="photosCount" style="display:none;" aria-live="polite"></p>
-
-        <!--
-          Rendered from ../data/photography.json by the script near the
-          bottom of this page, grouped by each photo's "category" field
-          (Portraits, Documentary & Events, Nature & Still Life, Travel &
-          Places are placeholder categories; Rebecca can re-sort photos
-          into accurate series/subjects by editing that field).
-        -->
-        <div id="photoGrid">
-</div><!-- /photoGrid -->
-
-        <p class="no-results" id="photosNoResults" hidden aria-live="polite">
-          No photographs match the selected year.
-        </p>
-
-        <!-- Selective availability note: low-key, "open to inquiries" not "book now" -->
-        <div class="in-store-banner reveal" style="margin-top:var(--sp-12);">
-          <p class="in-store-banner__label">Open to Inquiries</p>
-          <p>
-            Rebecca is selectively open to family photos, outdoor headshots (not studio),
-            and engagement or couple photos (post-engagement).
-            <a href="mailto:visualartrc@gmail.com" style="border-bottom:1px solid var(--border-color);">Get in touch</a>
-            to inquire.
-          </p>
-        </div>
-
-        <!-- Buy prints: link to the relevant shop category -->
-        <!-- SWAP: once Prompt 4 splits the shop into distinct categories, point this at Photography Prints specifically -->
-        <div class="in-store-banner reveal" style="margin-top:var(--sp-6);">
-          <p class="in-store-banner__label">Prints Available</p>
-          <p>
-            Prints of select photographs are available in the
-            <a href="shop.html" style="border-bottom:1px solid var(--border-color);">shop</a>.
-          </p>
-        </div>
-
-
-      </div><!-- /panel-photography -->
-
-    </div><!-- /.section -->
-
-  </main>
-
-
-  <!-- ============================================================
-       LIGHTBOX — vanilla JS, no libraries
-       ============================================================ -->
-  <div
-    class="lightbox"
-    id="lightbox"
-    role="dialog"
-    aria-modal="true"
-    aria-label="Image viewer"
-    hidden>
-
-    <!-- Top bar -->
-    <div class="lightbox__topbar">
-      <span class="lightbox__tab-label" id="lbTabLabel"></span>
-      <span class="lightbox__counter" id="lbCounter" aria-live="polite"></span>
-      <button class="lightbox__close" id="lbClose" aria-label="Close image viewer">
-        &times;
-      </button>
-    </div>
-
-    <!-- Stage: image + prev/next arrows -->
-    <div class="lightbox__stage">
-      <div class="lightbox__figure" id="lbFigure" aria-live="polite" aria-atomic="true">
-        <!-- Populated by JS -->
-      </div>
-      <button class="lightbox__arrow lightbox__arrow--prev" id="lbPrev"
-              aria-label="Previous image">&#8592;</button>
-      <button class="lightbox__arrow lightbox__arrow--next" id="lbNext"
-              aria-label="Next image">&#8594;</button>
-    </div>
-
-    <!-- Info panel -->
-    <div class="lightbox__info">
-      <div class="lightbox__info-main">
-        <p class="lightbox__info-title" id="lbTitle"></p>
-        <p class="lightbox__info-details" id="lbDetails"></p>
-      </div>
-      <div style="display:flex; flex-direction:column; align-items:flex-end; gap:var(--sp-2);">
-        <span id="lbPrice"></span>
-        <span class="lightbox__kbd-hint">← → to navigate &nbsp;·&nbsp; Esc to close</span>
-      </div>
-    </div>
-
-  </div><!-- /lightbox -->
-
-
-  <div id="site-footer"></div>
-  <script src="../js/main.js"></script>
-
-  <!-- ============================================================
-       PAGE SCRIPT — tabs, filters, lightbox
-       ============================================================ -->
-  <script>
   (function () {
     'use strict';
 
@@ -332,7 +53,7 @@
 
     /* Respond to browser back/forward */
     window.addEventListener('hashchange', () => {
-      switchTab(location.hash.replace('#', '') || 'paintings', false);
+      switchTab(location.hash === '#photography' ? 'photography' : 'paintings', false);
     });
 
 
@@ -391,8 +112,6 @@
       prints:    qs('#categoryPanel-prints'),
       magnets:   qs('#categoryPanel-magnets'),
       ornaments: qs('#categoryPanel-ornaments'),
-      earrings:  qs('#categoryPanel-earrings'),
-      aceos:     qs('#categoryPanel-aceos'),
     };
 
     qsa('[data-p-category]').forEach(btn => {
@@ -475,7 +194,7 @@
 
       if (imgSrc) {
         lbFig.innerHTML =
-          `<img class="lightbox__img" src="${imgSrc}" alt="${title}" />`;
+          `<img class="lightbox__img" src="${imgSrc}" alt="${card.dataset.alt || title}" />`;
       } else {
         /* No real image yet — show a styled placeholder */
         lbFig.innerHTML =
@@ -600,7 +319,7 @@
 
 
     /* ── Render paintings + photography from data files ─────────────
-       ../data/paintings.json and ../data/photography.json are fetched
+       data/paintings.json and data/photography.json are fetched
        once here; everything above (filters, category switching, tab
        switching, lightbox) works the same regardless of how the cards
        got into the DOM, so it's all defined before this point and just
@@ -614,10 +333,10 @@
         .replace(/"/g, '&quot;');
     }
 
-    const PLACEHOLDER_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true"><rect x="3" y="3" width="38" height="38" rx="2" stroke="#A89880" stroke-width="2"/><rect x="8" y="8" width="28" height="28" rx="1" stroke="#A89880" stroke-width="1.5"/><path d="M8 30 L16 20 L22 26 L28 18 L36 30" stroke="#A89880" stroke-width="1.5" fill="none" stroke-linejoin="round"/><circle cx="28" cy="15" r="3" stroke="#A89880" stroke-width="1.5"/></svg>';
+    const PLACEHOLDER_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true"><rect x="3" y="3" width="38" height="38" rx="2" stroke="#2f655b" stroke-width="2"/><rect x="8" y="8" width="28" height="28" rx="1" stroke="#2f655b" stroke-width="1.5"/><path d="M8 30 L16 20 L22 26 L28 18 L36 30" stroke="#2f655b" stroke-width="1.5" fill="none" stroke-linejoin="round"/><circle cx="28" cy="15" r="3" stroke="#2f655b" stroke-width="1.5"/></svg>';
 
     function placeholderBlock(label) {
-      return `<div class="placeholder" style="background:#E8E0D0; flex-direction:column; gap:10px; color:#A89880;">${PLACEHOLDER_SVG}<span style="font-size:10px; letter-spacing:0.1em; text-transform:uppercase; font-family:sans-serif;">${esc(label)}</span></div>`;
+      return `<div class="placeholder" style="background:#d3e8df; flex-direction:column; gap:10px; color:#2f655b;">${PLACEHOLDER_SVG}<span style="font-size:14px;">${esc(label)}</span></div>`;
     }
 
     /* One .painting-card article for the Originals grid */
@@ -628,14 +347,14 @@
       const priceAttr = isNfs ? 'NFS' : (p.price || '');
       const priceHtml = isNfs
         ? '<span class="painting-card__price--nfs">Not for sale</span>'
-        : `<span class="painting-card__price">${esc(p.price || '')}</span>`;
-      const imgSrc  = p.image ? `../${p.image.replace(/^\/+/, '')}` : '';
+        : `<span class="painting-card__price">${esc(p.price || 'Price on request')}</span>`;
+      const imgSrc  = p.image ? `${p.image.replace(/^\/+/, '')}` : '';
       const imgHtml = imgSrc
-        ? `<img src="${esc(imgSrc)}" alt="${esc(p.title)}" loading="lazy" />`
+        ? `<img src="${esc(imgSrc)}" alt="${esc(p.alt || p.title)}" loading="lazy" />`
         : placeholderBlock('Artwork photo coming soon');
 
       return `
-        <article class="painting-card reveal" role="listitem"
+        <article class="painting-card reveal"
                  data-year="${esc(p.year || '')}" data-medium="${esc(mediumKey)}"
                  data-title="${esc(p.title)}" data-details="${esc(details)}"
                  data-price="${esc(priceAttr)}" data-full-src="${esc(imgSrc)}">
@@ -658,23 +377,23 @@
     }
 
     /* One .artwork-card tile for a non-Originals category (Prints,
-       Magnets, Ornaments, Earrings, ACEOs). Falls back to a generic
+       Magnets, Ornaments). Falls back to a generic
        "coming soon" placeholder when there's no image yet. */
     function productTileHtml(p, comingSoonLabel) {
       const inner = p.image
-        ? `<img src="../${esc(p.image.replace(/^\/+/, ''))}" alt="${esc(p.title || comingSoonLabel)}" loading="lazy" />`
+        ? `<img src="${esc(p.image.replace(/^\/+/, ''))}" alt="${esc(p.title || comingSoonLabel)}" loading="lazy" />`
         : placeholderBlock(p.title ? `${p.title} coming soon` : comingSoonLabel);
       return `<div class="artwork-card"><div class="artwork-card__image">${inner}</div></div>`;
     }
 
     /* One .photo-card article for the Photography grid */
     function photoCardHtml(photo) {
-      const src = photo.image ? `../${photo.image.replace(/^\/+/, '')}` : '';
+      const src = photo.image ? `${photo.image.replace(/^\/+/, '')}` : '';
       return `
-        <article class="photo-card" role="listitem" data-title="${esc(photo.title || '')}"
+        <article class="photo-card" data-title="${esc(photo.title || '')}" data-alt="${esc(photo.alt || '')}"
                  data-details="" data-price="" data-full-src="${esc(src)}">
-          <div class="photo-card__image js-lb-trigger" role="button" tabindex="0" aria-label="Open photo in lightbox">
-            <img src="${esc(src)}" alt="${esc(photo.title || 'Photography by Rebecca Carter')}" loading="lazy" />
+          <div class="photo-card__image js-lb-trigger" role="button" tabindex="0" aria-label="Enlarge photo: ${esc(photo.alt || 'by Rebecca Carter')}">
+            <img src="${esc(src)}" alt="${esc(photo.alt || photo.title || 'Photography by Rebecca Carter')}" loading="lazy" />
           </div>
         </article>`;
     }
@@ -683,8 +402,6 @@
       prints:    'Print coming soon',
       magnets:   'Magnet coming soon',
       ornaments: 'Ornament coming soon',
-      earrings:  'Earrings coming soon',
-      aceos:     'ACEO coming soon',
     };
 
     const PHOTO_CATEGORY_HEADINGS = {
@@ -700,8 +417,8 @@
 
       try {
         const [paintingsRes, photosRes] = await Promise.all([
-          fetch('../data/paintings.json'),
-          fetch('../data/photography.json'),
+          fetch('data/paintings.json'),
+          fetch('data/photography.json'),
         ]);
         const paintingsData = await paintingsRes.json();
         const photosData    = await photosRes.json();
@@ -713,10 +430,10 @@
       }
 
       /* Originals grid */
-      const originals = paintings.filter(p => p.category === 'originals');
+      const originals = paintings.filter(p => !p.hidden && p.category === 'originals');
       paintingsGrid.innerHTML = originals.map(paintingCardHtml).join('');
 
-      /* Other 5 categories: real products if any exist, else 3 generic
+      /* Other 3 categories: real products if any exist, else 3 generic
          "coming soon" tiles matching the original placeholder design. */
       Object.keys(CATEGORY_COMING_SOON_LABEL).forEach(cat => {
         const grid  = qs(`#categoryPanel-${cat} .artwork-grid`);
@@ -738,7 +455,7 @@
         const margin  = i < order.length - 1 ? ' style="margin-bottom:var(--sp-12);"' : '';
         return (
           `<h3 class="reveal" style="margin-bottom:var(--sp-4);">${heading}</h3>` +
-          `<div class="photo-grid" role="list"${margin}>${items.map(photoCardHtml).join('')}</div>`
+          `<div class="photo-grid"${margin}>${items.map(photoCardHtml).join('')}</div>`
         );
       }).join('');
 
@@ -750,7 +467,4 @@
     renderPaintingsAndPhotos();
 
   })();
-  </script>
-
-</body>
-</html>
+  

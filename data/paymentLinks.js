@@ -42,12 +42,8 @@ var PAYMENT_LINKS = {
   // SWAP: Stripe payment link from dashboard
   photographyPrints: null,
   // SWAP: Stripe payment link from dashboard
-  earrings: null,
-  // SWAP: Stripe payment link from dashboard
   handPaintedMagnets: null,
   // SWAP: Stripe payment link from dashboard
   handPaintedOrnaments: null,
-  // SWAP: Stripe payment link from dashboard
-  tradingCardsAceos: null,
 
 };

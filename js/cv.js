@@ -1,129 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rebecca Carter's CV</title>
-  <meta name="description"
-        content="Curriculum vitae for Rebecca Carter, painter, photographer, and mixed media artist. Education, exhibitions, awards, and press." />
-  <link rel="stylesheet" href="../css/styles.css" />
-</head>
-<body>
-
-  <div id="site-nav"></div>
-
-  <main>
-
-    <!-- ============================================================
-         PAGE HERO
-         ============================================================ -->
-    <div class="page-hero container">
-      <p class="page-hero__label reveal">Rebecca Carter</p>
-      <h1 class="reveal reveal-delay-1">CV</h1>
-      <p class="page-hero__lead reveal reveal-delay-2">
-        Curriculum vitae, updated 2025.
-      </p>
-    </div>
-
-    <!-- UPDATE PENDING: Rebecca supplying artwork-specific CV content -->
-
-    <!-- ============================================================
-         BIOGRAPHY
-         ============================================================ -->
-    <section class="section" aria-label="Biography">
-      <div class="container" style="max-width: 760px;">
-        <!-- Same text as the home page bio: both read aboutBlurb in
-             data/siteText.json, so one CMS edit updates both. -->
-        <p class="reveal" id="cvBio">
-          Rebecca Carter graduated with honors, Summa Cum Laude, from York College of Pennsylvania earning a Bachelor of Arts Degree with a major in Fine Art. She has earned minors in Art History, Photography, Visual Communication, and Speech Communication. Her membership in the honor societies of Phi Theta Kappa and Delta Alpha Pi afforded her an opportunity to receive competitive awards such as the All-Maryland Academic Scholarship, as well as the Coca Cola Gold Scholar. In addition to this, she was inducted into the Alpha Chi National Honor Society. Three of her mixed media pieces were selected into the distinguished Emerging Visions: Undergraduate Juried Show in 2019 at Creative York, York, PA. This series was awarded Best in Show in that exhibition. Additionally, she had her work featured on the cover of The York Review (Vol. 26, 2020) and one of her paintings was selected to hang as a banner design in the WeCo District of downtown York, PA. Most recently, Rebecca had a group show in The Art Lab at Creative York in York, PA, A Year in the Making in 2024, Returning: Alumni an Exhibition in Gallery Hall at Marketview Art in York, PA, 2024, and a solo show at the The Grotto in York, PA in 2025, The Imperfect Frame — Unfocused.
-        </p>
-      </div>
-    </section>
-
-
-    <!-- ============================================================
-         CV — layout: sticky sidebar + content
-         All entries are rendered from CV_DATA in the <script> below.
-         To update the CV, edit the arrays inside CV_DATA.
-         ============================================================ -->
-    <section class="section" aria-label="Curriculum Vitae">
-      <div class="container">
-        <div class="cv-layout">
-
-          <!-- Sidebar nav — links scroll to section IDs -->
-          <aside class="cv-sidebar" aria-label="CV sections">
-            <a href="#cv-education">Education</a>
-            <a href="#cv-solo">Solo Exhibitions</a>
-            <a href="#cv-group">Group Exhibitions</a>
-            <a href="#cv-awards">Awards &amp; Honors</a>
-            <a href="#cv-press">Publications</a>
-            <a href="#cv-collections">Related Experience</a>
-          </aside>
-
-          <!-- Content — sections populated by JS -->
-          <div class="cv-content">
-
-            <div class="cv-section" id="cv-education">
-              <h2>Education</h2>
-              <div id="entries-education">
-                <!-- Rendered by JS -->
-              </div>
-            </div>
-
-            <div class="cv-section" id="cv-solo">
-              <h2>Solo Exhibitions</h2>
-              <div id="entries-solo">
-                <!-- Rendered by JS -->
-              </div>
-            </div>
-
-            <div class="cv-section" id="cv-group">
-              <h2>Group Exhibitions</h2>
-              <div id="entries-group">
-                <!-- Rendered by JS -->
-              </div>
-            </div>
-
-            <div class="cv-section" id="cv-awards">
-              <h2>Awards &amp; Honors</h2>
-              <div id="entries-awards">
-                <!-- Rendered by JS -->
-              </div>
-            </div>
-
-            <div class="cv-section" id="cv-press">
-              <h2>Publications</h2>
-              <div id="entries-press">
-                <!-- Rendered by JS -->
-              </div>
-            </div>
-
-            <div class="cv-section" id="cv-collections">
-              <h2>Related Experience</h2>
-              <div id="entries-collections">
-                <!-- Rendered by JS -->
-              </div>
-            </div>
-
-          </div><!-- /cv-content -->
-
-        </div><!-- /cv-layout -->
-      </div>
-    </section>
-
-    <!-- /UPDATE PENDING -->
-
-  </main>
-
-  <div id="site-footer"></div>
-  <script src="../js/main.js"></script>
-
-  <script>
   (async function () {
     'use strict';
     /* Bio: same aboutBlurb field the home page About section uses. */
     try {
-      var res = await fetch('../data/siteText.json');
+      var res = await fetch('data/siteText.json');
       var siteText = await res.json();
       var cvBio = document.getElementById('cvBio');
       if (cvBio && siteText.aboutBlurb) cvBio.textContent = siteText.aboutBlurb;
@@ -131,9 +10,7 @@
       /* Keep the hardcoded fallback text already in the markup */
     }
   })();
-  </script>
-
-  <script>
+  
   (function () {
     'use strict';
 
@@ -164,6 +41,7 @@
       ],
 
       solo: [
+        { year: '2025', title: 'The Imperfect Frame – Unfocused', institution: 'The Grotto', location: 'York, PA' },
         {
           year:        '2022',
           title:       'Neurodiversity Part Two',
@@ -179,6 +57,8 @@
       ],
 
       group: [
+        { year: '2026', title: 'Small Wonders', institution: 'Hancock Solar Gallery', location: 'Baltimore, MD' },
+        { year: '2024', title: 'A Year in the Making', institution: 'The Art Lab at Creative York', location: 'York, PA' },
         { year: '2022', title: '100 Under 100',                           institution: 'Creative York',                                              location: 'York, PA' },
         { year: '2022', title: 'Plein Air at the BallPark',               institution: 'PeoplesBank Park',                                           location: 'York, PA' },
         { year: '2021', title: 'Collaboration: Fine Art Senior Exhibition',institution: 'York College Galleries',                                     location: 'York, PA' },
@@ -304,7 +184,4 @@
     document.addEventListener('DOMContentLoaded', renderCV);
 
   })();
-  </script>
-
-</body>
-</html>
+  

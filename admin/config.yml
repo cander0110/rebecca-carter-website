@@ -67,12 +67,15 @@ collections:
                 required: false
                 hint: "e.g. $850. Leave blank if not for sale."
               - { label: Photo, name: image, widget: image, required: false, hint: "Upload a photo of the painting from your computer or phone. Until you add one, the site shows a \"coming soon\" tile." }
+              - { label: Photo description, name: alt, widget: string, required: false, hint: "What the photo shows, for visitors who use a screen reader" }
+              - { label: Series, name: series, widget: string, required: false, hint: "Optional. e.g. Small Wonders" }
+              - { label: Hide from site, name: hidden, widget: boolean, required: false, hint: "Turn on to keep the entry here without showing it" }
               - label: Availability
                 name: availability
                 widget: select
-                options: [available, sold, not-for-sale]
+                options: [available, ask, sold, not-for-sale]
                 default: available
-                hint: "Pick not-for-sale to show the piece without a price"
+                hint: "Pick ask for price on request, or not-for-sale to show the piece without a price"
               - label: Show in Shop
                 name: inShop
                 widget: boolean
@@ -99,6 +102,7 @@ collections:
                 hint: "Which series this photo belongs to on the Works page"
                 options: [portraits, documentary-events, nature-still-life, travel-places]
               - { label: Photo, name: image, widget: image, hint: "Upload the photo from your computer or phone" }
+              - { label: Photo description, name: alt, widget: string, required: false, hint: "What the photo shows, for visitors who use a screen reader" }
               - { label: Print Available, name: printAvailable, widget: boolean, default: true, hint: "Turn on if you sell prints of this photo" }
               - label: Print Price (USD)
                 name: printPrice
@@ -126,10 +130,8 @@ collections:
                 options:
                   - { label: "Painting Prints", value: paintingPrints }
                   - { label: "Photography Prints", value: photographyPrints }
-                  - { label: Earrings, value: earrings }
                   - { label: "Hand-Painted Magnets", value: handPaintedMagnets }
                   - { label: "Hand-Painted Ornaments", value: handPaintedOrnaments }
-                  - { label: "Trading Cards / ACEOs", value: tradingCardsAceos }
               - { label: Price (USD), name: price, widget: string, hint: "e.g. $35" }
               - { label: Photo, name: image, widget: image, required: false, hint: "Upload a photo of the product. Until you add one, the site shows a \"coming soon\" tile." }
               - { label: Description, name: description, widget: text, required: false, hint: "Optional. A sentence or two shown under the product name." }
@@ -174,8 +176,8 @@ collections:
               - label: Status
                 name: status
                 widget: select
-                options: [upcoming, past]
-                hint: "Change to past once the show closes. This does not happen on its own."
+                options: [current, upcoming, past]
+                hint: "Use current while a show is open. Change to past once it closes."
               - { label: Description, name: description, widget: text, required: false, hint: "Optional. A sentence or two about the show." }
               - label: Photos
                 name: images
@@ -183,6 +185,7 @@ collections:
                 field: { label: Photo, name: image, widget: image }
                 required: false
                 hint: "Past shows only: a small gallery of work from this show"
+              - { label: Cover photo, name: cover, widget: image, required: false, hint: "Optional. Shown on the show card" }
               - label: Shop Link
                 name: shopLink
                 widget: string
